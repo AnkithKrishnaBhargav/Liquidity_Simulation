@@ -1,0 +1,16 @@
+name: sell_shock
+shock_type: sell_shock
+shock_intensity: 2.0
+trigger: "at tick 50"
+freeze_ticks: 10
+simulation:
+  num_agents: 50
+  agent_mix:
+    market_maker: 10
+    momentum: 10
+    liquidity: 10
+    noise: 15
+    institutional: 5
+  market_duration: 150
+  volatility_threshold: 0.05
+  seed: 42

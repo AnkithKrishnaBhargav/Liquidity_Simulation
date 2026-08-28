@@ -1,0 +1,7 @@
+data/runs/
+data/tb_logs/
+data/models/*.zip
+__pycache__/
+.venv/
+*.pt
+*.db

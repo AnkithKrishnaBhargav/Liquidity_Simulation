@@ -1,0 +1,52 @@
+---
+description: Locked tech stack and phase protocol — do not re-decide libraries; read REPO_STATE.md first; log each phase
+alwaysApply: true
+---
+
+# Locked Tech Stack
+
+This stack is frozen. Do not propose, debate, or swap alternatives unless the user explicitly changes it.
+
+| Concern | Choice |
+|---|---|
+| Language | Python 3.10+ |
+| RL | PyTorch, Gymnasium, Stable-Baselines3 (single-agent dev/debug), RLlib (distributed) |
+| Distributed compute | Ray + Ray RLlib |
+| GPU | CUDA via PyTorch (`torch.cuda`), auto-fallback to CPU |
+| Numerics | NumPy, Pandas, SciPy |
+| Storage | SQLite (run metadata) + CSV/Parquet (tick-level logs) + JSON (configs) |
+| Visualization | Plotly (dashboard), Matplotlib (static report figures) |
+| Dashboard | Streamlit |
+| Testing | pytest |
+
+## Agent rules
+
+- Implement against this stack only. Do not introduce competing libraries.
+- RL split is mandatory: Stable-Baselines3 for single-agent local debug; Ray RLlib for distributed training. Do not collapse to one or add a third.
+- GPU: use `torch.cuda.is_available()` and fall back to CPU. Never fail a run solely because CUDA is missing.
+- Configs are JSON. Run metadata is SQLite. Tick-level logs are CSV or Parquet.
+- Dashboard is Streamlit + Plotly. Static reports use Matplotlib.
+- Tests are pytest. Core code stays Python 3.10+.
+- `pydantic` is already pinned for config validation; do not replace it.
+
+## Do not
+
+- Re-evaluate TensorFlow vs PyTorch, Dash vs Streamlit, SB3 vs RLlib, or SQL vs NoSQL in later phases.
+- Add a second dashboard, RL framework, or storage backend "for flexibility".
+
+## Any new agent must
+
+1. Read `REPO_STATE.md` and the actual files in `src/market/` if needed **before starting**. That is the only context on what exists. Do not assume prior chat history or invent missing modules.
+2. After executing a phase, **append** (do not rewrite earlier phases) this block to `REPO_STATE.md`:
+
+```
+## Phase N — <name>
+Files: <list>
+Key classes/functions: <1-line purpose each>
+Entry points: <how to run/import>
+Deviations from spec: <anything that didn't match BUILD_SPEC.md and why>
+Notes for next phase: <what the next phase must know>
+```
+
+- Fill every field. If there are no deviations, write `none`.
+- Compare against `BUILD_SPEC.md` when it exists; record mismatches under Deviations, not by silently changing the spec.

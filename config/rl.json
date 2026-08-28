@@ -1,0 +1,11 @@
+{
+  "PNL_WEIGHT": 1.0,
+  "INVENTORY_RISK_WEIGHT": 0.01,
+  "SLIPPAGE_WEIGHT": 1.0,
+  "LIQUIDITY_CONTRIBUTION_WEIGHT": 0.05,
+  "max_episode_steps": 256,
+  "order_size": 1.0,
+  "limit_offset": 0.05,
+  "seed_orders": 20,
+  "starting_capital": 100000.0
+}
