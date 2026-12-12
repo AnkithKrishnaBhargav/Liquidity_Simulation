@@ -1,0 +1,1526 @@
+{
+  "contract_version": "1.1.0",
+  "generated_at": "2026-11-20T13:23:51+00:00",
+  "generator": "api/ingest.py",
+  "repo_commit": "3fb50e66b57f89ec7a3cb03f091341ea638c0686",
+  "repo_dirty": true,
+  "datasets": [
+    {
+      "id": "s1_scenario_episodes",
+      "title": "S1 scenario comparison: episodes",
+      "row_schema": "SweepEpisode",
+      "study": "S1",
+      "tier": "primary",
+      "path": "data/s1_scenario_episodes.json",
+      "row_count": 125,
+      "output_sha256": "0736eae5878315cb4530761ebaeef5805adb48a66f630367a9635233b6b41b11",
+      "source": {
+        "path": "research/results/scenario_raw_episodes.csv",
+        "sha256": "a9d0a952e9b01b5cf82d1d659ad98310cb71555bb074aaa0ae714291ffa65ee8",
+        "bytes": 18514,
+        "rows": 125
+      },
+      "cross_checks": [],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "e4aec1177b1393410b27a3f3b135c668a54a629c",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31T19:14:17+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": {
+        "min": 3000,
+        "max": 3024,
+        "count": 25,
+        "contiguous": true,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "n_mm",
+          "method": "constant num_market_makers=5 in generating script"
+        },
+        {
+          "field": "intensity",
+          "method": "constant 2.0 in generating script (0.0 for BASELINE: no shock injected)"
+        },
+        {
+          "field": "recovery_ticks",
+          "method": "recovery_time when crashed and not right-censored, else null"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": []
+    },
+    {
+      "id": "s1_scenario_cells",
+      "title": "S1 scenario comparison: per-regime cells",
+      "row_schema": "SweepCell",
+      "study": "S1",
+      "tier": "primary",
+      "path": "data/s1_scenario_cells.json",
+      "row_count": 5,
+      "output_sha256": "690d01be6d782757fa5a6e5f2343be798dddb41ead020783ba296796b284b33f",
+      "source": {
+        "path": "research/results/scenario_results.csv",
+        "sha256": "715fc674076eeac629d91bd5d507ad75b38616643d02fc6330d0810b7df2bfc0",
+        "bytes": 1377,
+        "rows": 5
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/scenario_raw_episodes.csv",
+          "sha256": "a9d0a952e9b01b5cf82d1d659ad98310cb71555bb074aaa0ae714291ffa65ee8",
+          "check": "n, k, collapse_prob and mean drawdown recomputed from episodes",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 3000,
+        "max": 3024,
+        "count": 25,
+        "contiguous": true,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "peak_spread",
+          "method": "mean of per-episode max_spread from scenario_raw_episodes.csv"
+        }
+      ],
+      "unavailable_fields": [
+        "depth_depletion",
+        "recovery_gap_ticks",
+        "kyle_lambda",
+        "price_recovery_rate",
+        "liquidity_recovery_rate",
+        "price_recovery_ticks",
+        "liquidity_recovery_ticks"
+      ],
+      "caveats": [
+        "mean_recovery_time in the source file counts right-censored episodes as 60 ticks; not exported"
+      ]
+    },
+    {
+      "id": "s2_mm_population_episodes",
+      "title": "S2 market-maker population sweep: episodes",
+      "row_schema": "SweepEpisode",
+      "study": "S2",
+      "tier": "primary",
+      "path": "data/s2_mm_population_episodes.json",
+      "row_count": 600,
+      "output_sha256": "53cf4cee1df1806b65d02b5b5f2b520cbda745b5e1e894738bff62385b8215a1",
+      "source": {
+        "path": "research/results/market_maker_raw_episodes.csv",
+        "sha256": "c4fd6bf6caedbba90f7f803cf979e78bf0d7b192cb49cde40e2652b46d7349bc",
+        "bytes": 77678,
+        "rows": 600
+      },
+      "cross_checks": [],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 1900,
+        "max": 21319,
+        "count": 600,
+        "contiguous": false,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "intensity",
+          "method": "constant 2.0 in generating script (0.0 for BASELINE: no shock injected)"
+        },
+        {
+          "field": "recovery_ticks",
+          "method": "recovery_time when crashed and not right-censored, else null"
+        }
+      ],
+      "unavailable_fields": [
+        "episode"
+      ],
+      "caveats": []
+    },
+    {
+      "id": "s2_mm_population_cells",
+      "title": "S2 market-maker population sweep: cells",
+      "row_schema": "SweepCell",
+      "study": "S2",
+      "tier": "primary",
+      "path": "data/s2_mm_population_cells.json",
+      "row_count": 30,
+      "output_sha256": "99750a2c47fdb0aa5dd18aca4f0b2da908c78a5194ed307718bef52ee10d1209",
+      "source": {
+        "path": "research/results/market_maker_population_results.csv",
+        "sha256": "ec8f6daa0723f02035ab011a54784e6cadfc928571760bed0e994c643e2473f7",
+        "bytes": 6302,
+        "rows": 30
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/market_maker_raw_episodes.csv",
+          "sha256": "c4fd6bf6caedbba90f7f803cf979e78bf0d7b192cb49cde40e2652b46d7349bc",
+          "check": "n, k, censored count and mean drawdown recomputed from episodes",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 1900,
+        "max": 21319,
+        "count": 600,
+        "contiguous": false,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "peak_spread",
+          "method": "mean of per-episode max_spread from market_maker_raw_episodes.csv"
+        }
+      ],
+      "unavailable_fields": [
+        "depth_depletion",
+        "recovery_gap_ticks",
+        "kyle_lambda",
+        "price_recovery_rate",
+        "liquidity_recovery_rate",
+        "price_recovery_ticks",
+        "liquidity_recovery_ticks"
+      ],
+      "caveats": [
+        "mean_recovery_time in the source file counts right-censored episodes as 60 ticks; not exported"
+      ]
+    },
+    {
+      "id": "s3_systematic_crisis_cells",
+      "title": "S3 Phase 10 systematic crisis sweep: cells",
+      "row_schema": "SweepCell",
+      "study": "S3",
+      "tier": "primary",
+      "path": "data/s3_systematic_crisis_cells.json",
+      "row_count": 40,
+      "output_sha256": "5b1aaba5ace26e57e0408c3d53e8b1e1d5ba6fcf86c7e69facf0c802071125d6",
+      "source": {
+        "path": "research/results/systematic_crisis_results.json",
+        "sha256": "29fb0a46da739503597badb664515dd38c6f5364a8c092bdbb5bb69d6f05627a",
+        "bytes": 28838,
+        "rows": 40
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/systematic_crisis_results.csv",
+          "sha256": "340b9654343c3c531b779fd5df266bf28d95f44d81329c68a33d54634f2d3238",
+          "check": "CSV identical to JSON summaries",
+          "passed": true
+        },
+        {
+          "path": "research/results/systematic_crisis_results.json",
+          "sha256": "29fb0a46da739503597badb664515dd38c6f5364a8c092bdbb5bb69d6f05627a",
+          "check": "critical_thresholds reproduced by the first-N with p<=0.10 rule",
+          "passed": true
+        },
+        {
+          "path": "research/results/systematic_crisis_manifest.json",
+          "sha256": "33baa442b8421804e243f5e66e61a35bf566740e999e585c9a9d75b3c8603313",
+          "check": "total_episodes matches",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/scenarios/systematic_crisis_research.py",
+      "git_commit": {
+        "value": "e4aec1177b1393410b27a3f3b135c668a54a629c",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 18:51:28",
+        "source": "research/results/systematic_crisis_results.json#meta.generated_at"
+      },
+      "seed_range": {
+        "min": 30000,
+        "max": 30199,
+        "count": 200,
+        "contiguous": true,
+        "source": "research/results/systematic_crisis_manifest.json"
+      },
+      "derived_fields": [
+        {
+          "field": "price_recovery_ticks, liquidity_recovery_ticks",
+          "method": "mean_price_rec_ticks / mean_liq_rec_ticks: mean ticks after the shock, over recovered episodes"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "No episode-level file exists; only k/n and Wilson consistency can be checked",
+        "kyle_lambda is negative in every sweep row, the opposite sign of the per-regime estimate (I-19)",
+        "peak_spread means include the 999999 empty-book sentinel where peak_spread_sentinel is true (I-17)",
+        "recovery_gap_ticks averages only episodes where both price and liquidity recovered, so it can differ from liquidity_recovery_ticks - price_recovery_ticks (by up to 2.4 ticks here)"
+      ]
+    },
+    {
+      "id": "s4_systemic_collapse_cells",
+      "title": "S4 Phase 14 systemic collapse sweep: cells",
+      "row_schema": "SweepCell",
+      "study": "S4",
+      "tier": "primary",
+      "path": "data/s4_systemic_collapse_cells.json",
+      "row_count": 64,
+      "output_sha256": "94a95ac0a1566aeaa647260884f8e0dd408770123235378aaa6c57e120324056",
+      "source": {
+        "path": "research/results/systemic_liquidity_collapse_study.json",
+        "sha256": "e46ecbe20f050b0020e1687bdd5e0c6cdf050b268cee7d259cf9237c14c9a681",
+        "bytes": 35379,
+        "rows": 64
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/systemic_liquidity_collapse_study.csv",
+          "sha256": "656c9e96f757a158f689782e3901ea042ad069fb44e28d2c1fb3493583a4a8c5",
+          "check": "CSV identical to JSON sweep_results",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/scenarios/systemic_collapse_hardening.py",
+      "git_commit": {
+        "value": "76c5c34167cc99fe852d20fc54cc3bc26975bc10",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 19:36:09",
+        "source": "research/results/systemic_liquidity_collapse_study.json#timestamp"
+      },
+      "seed_range": {
+        "min": 50000,
+        "max": 50319,
+        "count": 320,
+        "contiguous": true,
+        "source": "python/scenarios/systemic_collapse_hardening.py (seed=50000 + run_count; no run manifest exists)"
+      },
+      "derived_fields": [],
+      "unavailable_fields": [
+        "price_recovery_rate",
+        "liquidity_recovery_rate",
+        "price_recovery_ticks",
+        "liquidity_recovery_ticks"
+      ],
+      "caveats": [
+        "No episode-level file exists; only k/n and Wilson consistency can be checked",
+        "kyle_lambda is negative in every sweep row, the opposite sign of the per-regime estimate (I-19)",
+        "peak_spread means include the 999999 empty-book sentinel where peak_spread_sentinel is true (I-17)",
+        "No reproducibility manifest exists for Phase 14 (I-15)"
+      ]
+    },
+    {
+      "id": "s4_ablation",
+      "title": "S4 Phase 14 ablation study",
+      "row_schema": "AblationRow",
+      "study": "S4",
+      "tier": "primary",
+      "path": "data/s4_ablation.json",
+      "row_count": 4,
+      "output_sha256": "7bbebbac2a44ba75ffb3bfc719b337d850bcc7f616fb3dbedbaed830ad9015a3",
+      "source": {
+        "path": "research/results/systemic_liquidity_collapse_study.json",
+        "sha256": "e46ecbe20f050b0020e1687bdd5e0c6cdf050b268cee7d259cf9237c14c9a681",
+        "bytes": 35379,
+        "rows": 4
+      },
+      "cross_checks": [],
+      "generating_script": "python/scenarios/systemic_collapse_hardening.py",
+      "git_commit": {
+        "value": "76c5c34167cc99fe852d20fc54cc3bc26975bc10",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 19:36:09",
+        "source": "research/results/systemic_liquidity_collapse_study.json#timestamp"
+      },
+      "seed_range": {
+        "min": 70000,
+        "max": 70004,
+        "count": 5,
+        "contiguous": true,
+        "source": "python/scenarios/systemic_collapse_hardening.py (seed=70000 + s, same seeds reused for every config)"
+      },
+      "derived_fields": [
+        {
+          "field": "n, regime, intensity, n_mm, n_institutional, n_momentum",
+          "method": "parsed from run_scientific_ablation_study in python/scenarios/systemic_collapse_hardening.py"
+        },
+        {
+          "field": "recovery_gap_reliable",
+          "method": "false when the script substitutes a placeholder for missing gaps"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "MARKET_PANIC itself places a 2000 x intensity institutional market sell (MarketShock.cpp), so 'No Institutional Sellers' removes only background institutional agents (I-13)",
+        "recovery_gap_reported substitutes 250.0 for both 'never recovered' and a real gap of 0 (`or 250.0` in python/scenarios/systemic_collapse_hardening.py); it is not a measurement (I-12)"
+      ]
+    },
+    {
+      "id": "s5_phase_transition_episodes",
+      "title": "S5 research battery phase sweep: episodes (legacy)",
+      "row_schema": "SweepEpisode",
+      "study": "S5",
+      "tier": "legacy",
+      "path": "data/s5_phase_transition_episodes.json",
+      "row_count": 500,
+      "output_sha256": "47fe3acd5dc821c801dbb901592c9ccc379e49f614407213c994cf13c9d4bf11",
+      "source": {
+        "path": "data/results/research/phase_transition_raw_episodes.csv",
+        "sha256": "70b175ccb4af7503d6c9d44829ba277e89006a73a701f5fbf47a45603711aba7",
+        "bytes": 24417,
+        "rows": 500
+      },
+      "cross_checks": [],
+      "generating_script": "python/scenarios/research_battery.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31T08:28:27+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": {
+        "min": 20000,
+        "max": 20499,
+        "count": 500,
+        "contiguous": true,
+        "source": "data"
+      },
+      "derived_fields": [],
+      "unavailable_fields": [
+        "max_drawdown",
+        "right_censored"
+      ],
+      "caveats": [
+        "Legacy RESULT_ANALYSIS battery; its documented grid (N_MM 1-20, 2,240 episodes) differs from this file (I-01)",
+        "Crash = engine crash flag only"
+      ]
+    },
+    {
+      "id": "s5_phase_transition_cells",
+      "title": "S5 research battery phase sweep: cells (legacy)",
+      "row_schema": "SweepCell",
+      "study": "S5",
+      "tier": "legacy",
+      "path": "data/s5_phase_transition_cells.json",
+      "row_count": 100,
+      "output_sha256": "b3dabd1c469cfaacccf73f7d6388828c423ca561cd50462385153a48c88393f1",
+      "source": {
+        "path": "data/results/research/phase_transition_surface.csv",
+        "sha256": "994d8f7b000b1198142ab34106c5e52f5651a40fcd10b915eed63b76914161e0",
+        "bytes": 6806,
+        "rows": 100
+      },
+      "cross_checks": [
+        {
+          "path": "data/results/research/phase_transition_raw_episodes.csv",
+          "sha256": "70b175ccb4af7503d6c9d44829ba277e89006a73a701f5fbf47a45603711aba7",
+          "check": "n, k, recovery count and mean peak spread recomputed from episodes",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/scenarios/research_battery.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31T08:28:27+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": {
+        "min": 20000,
+        "max": 20499,
+        "count": 500,
+        "contiguous": true,
+        "source": "data"
+      },
+      "derived_fields": [],
+      "unavailable_fields": [
+        "max_drawdown",
+        "depth_depletion",
+        "recovery_gap_ticks",
+        "kyle_lambda",
+        "price_recovery_rate",
+        "liquidity_recovery_rate",
+        "price_recovery_ticks",
+        "liquidity_recovery_ticks"
+      ],
+      "caveats": [
+        "Legacy RESULT_ANALYSIS battery; its documented grid (N_MM 1-20, 2,240 episodes) differs from this file (I-01)"
+      ]
+    },
+    {
+      "id": "telemetry_s1_seed3000",
+      "title": "S1 tick telemetry, seed 3000 (illustrative)",
+      "row_schema": "TickTelemetry",
+      "study": "S1",
+      "tier": "primary",
+      "path": "data/telemetry_s1_seed3000.json",
+      "row_count": 500,
+      "output_sha256": "083220658e80e396059ea4014c66adac856b8eb3bdbcbdf236f927f827dc88a7",
+      "source": {
+        "path": "research/results/scenario_telemetry.csv",
+        "sha256": "33ba39967d7b825df99cfa0397279ef8a5ba0d4af30308d5cd04b0ef7d199b44",
+        "bytes": 31149,
+        "rows": 500
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/scenario_raw_episodes.csv",
+          "sha256": "a9d0a952e9b01b5cf82d1d659ad98310cb71555bb074aaa0ae714291ffa65ee8",
+          "check": "final mid and total_trades match the seed-3000 episode in every regime",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 3000,
+        "max": 3000,
+        "count": 1,
+        "contiguous": true,
+        "source": "data (matched to the seed-3000 rows of research/results/scenario_raw_episodes.csv)"
+      },
+      "derived_fields": [
+        {
+          "field": "bid",
+          "method": "mid - spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "ask",
+          "method": "mid + spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "mid",
+          "method": "source column 'price', which the generating script records as env mid_price / 100"
+        }
+      ],
+      "unavailable_fields": [
+        "bid_depth_l1",
+        "bid_depth_l2",
+        "bid_depth_l3",
+        "bid_depth_l4",
+        "bid_depth_l5",
+        "ask_depth_l1",
+        "ask_depth_l2",
+        "ask_depth_l3",
+        "ask_depth_l4",
+        "ask_depth_l5",
+        "inventory",
+        "pnl",
+        "action"
+      ],
+      "caveats": [
+        "Seed 3000 crashed in: no regime",
+        "Per-level book depth is not recorded in any telemetry file"
+      ]
+    },
+    {
+      "id": "telemetry_legacy_i1_8",
+      "title": "Legacy single-run telemetry, intensity 1.8, RL agent",
+      "row_schema": "TickTelemetry",
+      "study": null,
+      "tier": "legacy",
+      "path": "data/telemetry_legacy_i1_8.json",
+      "row_count": 500,
+      "output_sha256": "70ca253bd08b91793d68a2f43ba2e59ab5bc98acdc5f5bc242037867adbd81c6",
+      "source": {
+        "path": "data/results/scenario_telemetry.csv",
+        "sha256": "121e200ebb6d4b582f35bdd734b0f06a633129f3a6c6dc37865ac38e01bf698e",
+        "bytes": 43318,
+        "rows": 500
+      },
+      "cross_checks": [],
+      "generating_script": "python/scenarios/scenario_runner.py",
+      "git_commit": {
+        "value": "76c5c34167cc99fe852d20fc54cc3bc26975bc10",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-11-02T07:07:23+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": null,
+      "derived_fields": [
+        {
+          "field": "bid",
+          "method": "mid - spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "ask",
+          "method": "mid + spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "mid",
+          "method": "source column 'price', which the generating script records as env mid_price / 100"
+        }
+      ],
+      "unavailable_fields": [
+        "bid_depth_l1",
+        "bid_depth_l2",
+        "bid_depth_l3",
+        "bid_depth_l4",
+        "bid_depth_l5",
+        "ask_depth_l1",
+        "ask_depth_l2",
+        "ask_depth_l3",
+        "ask_depth_l4",
+        "ask_depth_l5"
+      ],
+      "caveats": [
+        "One run per regime (n=1); seed not recorded"
+      ]
+    },
+    {
+      "id": "telemetry_fixture_i2_5",
+      "title": "Test fixture telemetry, intensity 2.5",
+      "row_schema": "TickTelemetry",
+      "study": null,
+      "tier": "fixture",
+      "path": "data/telemetry_fixture_i2_5.json",
+      "row_count": 500,
+      "output_sha256": "c6dd0862d310f0ed899fe0dbc7e35ad42669869b7ff4f64067afff8d451bc708",
+      "source": {
+        "path": "data/results/test_1.0/scenario_telemetry.csv",
+        "sha256": "48471752983fdb74e2511a08dcb2cfbf0d2c5151a1ae4f3577f0c4a10fa22f84",
+        "bytes": 42637,
+        "rows": 500
+      },
+      "cross_checks": [],
+      "generating_script": "python/scenarios/run_test_1_0.py",
+      "git_commit": {
+        "value": "e4aec1177b1393410b27a3f3b135c668a54a629c",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31T19:14:17+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": null,
+      "derived_fields": [
+        {
+          "field": "bid",
+          "method": "mid - spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "ask",
+          "method": "mid + spread/2 (null when the book is empty)"
+        },
+        {
+          "field": "mid",
+          "method": "source column 'price', which the generating script records as env mid_price / 100"
+        }
+      ],
+      "unavailable_fields": [
+        "bid_depth_l1",
+        "bid_depth_l2",
+        "bid_depth_l3",
+        "bid_depth_l4",
+        "bid_depth_l5",
+        "ask_depth_l1",
+        "ask_depth_l2",
+        "ask_depth_l3",
+        "ask_depth_l4",
+        "ask_depth_l5"
+      ],
+      "caveats": [
+        "Test fixture; one run per regime; seed not recorded"
+      ]
+    },
+    {
+      "id": "econometrics_s1_seed3000",
+      "title": "Econometric suite per regime (S1 telemetry, seed 3000)",
+      "row_schema": "EconometricsSummary",
+      "study": "S1",
+      "tier": "primary",
+      "path": "data/econometrics_s1_seed3000.json",
+      "row_count": 5,
+      "output_sha256": "b344ddc83b32069ce26a83fcc8efbb73e6bb948b135528fbb68ce1256b53ead8",
+      "source": {
+        "path": "research/results/statistical_analysis.json",
+        "sha256": "460e64fb0d7b84abb276102a3e242db4955067f857e17fe6eb5b35480e575ecf",
+        "bytes": 23484,
+        "rows": 5
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/econometric_results.csv",
+          "sha256": "ecf7a03ffce3298f110871f073eaedc87522f3d84f5f93e857575cb26e729e63",
+          "check": "flattened CSV identical to JSON",
+          "passed": true
+        },
+        {
+          "path": "research/results/scenario_raw_episodes.csv",
+          "sha256": "a9d0a952e9b01b5cf82d1d659ad98310cb71555bb074aaa0ae714291ffa65ee8",
+          "check": "max drawdown equals the seed-3000 episode in every regime (source_seed)",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 3000,
+        "max": 3000,
+        "count": 1,
+        "contiguous": true,
+        "source": "data (drawdown matched to the seed-3000 rows of research/results/scenario_raw_episodes.csv)"
+      },
+      "derived_fields": [
+        {
+          "field": "source_seed, seed_crashed",
+          "method": "matched to S1 episodes by identical max drawdown"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "Computed on a single seed that crashed in: no regime (I-21)",
+        "VPIN is saturated (mean 0.94-0.97, max 1.0) in every regime including BASELINE",
+        "kyle_p of 0.0 is floating-point underflow, i.e. < 1e-15"
+      ]
+    },
+    {
+      "id": "depth_snapshots",
+      "title": "Order-book depth L1-L5 at lifecycle stages (LIQUIDITY_FREEZE, intensity 2)",
+      "row_schema": "DepthSnapshotRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/depth_snapshots.json",
+      "row_count": 250,
+      "output_sha256": "d39f56613872057df25881fc8f370e6a9464f873f912a828d793193599096a35",
+      "source": {
+        "path": "research/results/order_book_depth_snapshots.csv",
+        "sha256": "c80cd0040c08bf9ae790359c073873c1824e9e82bc206840765061958c568597",
+        "bytes": 12644,
+        "rows": 250
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/order_book_depth_snapshots.json",
+          "sha256": "e4cc797a774240c40ca5677cbb42b55fa9bcf6b29e045c9c46788c58739f18a4",
+          "check": "per-stage mean / population SD / median of cum_total_depth reproduced",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 2000,
+        "max": 2009,
+        "count": 10,
+        "contiguous": true,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "regime, intensity, shock_tick",
+          "method": "inject_shock call in run_order_book_depth_experiment, shock_type mapped via SCENARIO_MAP (research/experiments/master_research_runner.py)"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "Distribution is skewed (pre-shock L1 mean 169.5 vs median 36); prefer medians",
+        "The stage named 'recovery' (t=65) has the lowest depth of all stages (I-18)"
+      ]
+    },
+    {
+      "id": "ppo_s6_episodes",
+      "title": "S6 PPO evaluation: matched episodes",
+      "row_schema": "PPOEpisode",
+      "study": "S6",
+      "tier": "primary",
+      "path": "data/ppo_s6_episodes.json",
+      "row_count": 200,
+      "output_sha256": "e2c723b6788cab42eefd30d5415c9ec8c7be1f49c680160e7c0dd8c07884ed02",
+      "source": {
+        "path": "research/results/ppo_evaluation_results.csv",
+        "sha256": "c67715838940fc1d72b258d8f0d7a96c0e854789879ad7f89db2d7f60ae2918a",
+        "bytes": 18074,
+        "rows": 200
+      },
+      "cross_checks": [],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 4900,
+        "max": 5690,
+        "count": 80,
+        "contiguous": false,
+        "source": "data"
+      },
+      "derived_fields": [],
+      "unavailable_fields": [],
+      "caveats": [
+        "Control = HOLD every tick, so its PnL is 0 by construction; rule-based = alternate limit buy/sell each tick"
+      ]
+    },
+    {
+      "id": "ppo_s6_summary",
+      "title": "S6 PPO evaluation: summary (all + per regime)",
+      "row_schema": "PPOEvalSummary",
+      "study": "S6",
+      "tier": "primary",
+      "path": "data/ppo_s6_summary.json",
+      "row_count": 6,
+      "output_sha256": "6efea36de2c750da9df5399a8916823869c62a44815c0c547803c9ced04720dd",
+      "source": {
+        "path": "research/results/research_summary.json",
+        "sha256": "348fa8ac515bc70442d3dc6539a149ebb81518915227f64a731e86a335371bd6",
+        "bytes": 544,
+        "rows": 1
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/ppo_evaluation_results.csv",
+          "sha256": "c67715838940fc1d72b258d8f0d7a96c0e854789879ad7f89db2d7f60ae2918a",
+          "check": "every statistic in research_summary.json recomputed from episodes",
+          "passed": true
+        }
+      ],
+      "generating_script": "research/experiments/master_research_runner.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "research/results/experiment_manifest.json"
+      },
+      "generated_at": {
+        "value": "2026-10-31T10:18:21.157177+00:00",
+        "source": "research/results/experiment_manifest.json#created_at"
+      },
+      "seed_range": {
+        "min": 4900,
+        "max": 5690,
+        "count": 80,
+        "contiguous": false,
+        "source": "data"
+      },
+      "derived_fields": [
+        {
+          "field": "per-regime rows",
+          "method": "recomputed from ppo_evaluation_results.csv with scipy (SD ddof=0, as in the file)"
+        },
+        {
+          "field": "diff_mean, cohens_d_pooled, ppo_vs_control_*, ppo_negative_episodes",
+          "method": "computed from episodes for every row"
+        },
+        {
+          "field": "cohens_d_paired",
+          "method": "the file's cohens_d, which is the paired d_z = mean(diff) / sd(diff)"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "Control = HOLD every tick, so its PnL is 0 by construction; rule-based = alternate limit buy/sell each tick",
+        "SDs use the population estimator (ddof=0), matching the source file (I-38)"
+      ]
+    },
+    {
+      "id": "ppo_s5_legacy_summary",
+      "title": "S5 legacy research-battery PPO summary",
+      "row_schema": "PPOEvalSummary",
+      "study": "S5",
+      "tier": "legacy",
+      "path": "data/ppo_s5_legacy_summary.json",
+      "row_count": 1,
+      "output_sha256": "d82f810a58e8ac93aa2ec56bbf133662c4692db57b721744e073ee9ade0771f2",
+      "source": {
+        "path": "data/results/research/research_summary.json",
+        "sha256": "af08a9698971107af218a4d049493a45c071877c7dfff08a8403776eb7857b93",
+        "bytes": 1941,
+        "rows": 1
+      },
+      "cross_checks": [],
+      "generating_script": "python/scenarios/research_battery.py",
+      "git_commit": {
+        "value": "bbfe421d5fd60d967432fa422e5d8d1b099d88fa",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31T08:28:27+05:30",
+        "source": "git log: commit date of the last change to the source file (upper bound)"
+      },
+      "seed_range": {
+        "min": 90000,
+        "max": 90099,
+        "count": 100,
+        "contiguous": true,
+        "source": "python/scenarios/research_battery.py (eval_seed = 90000 + ep)"
+      },
+      "derived_fields": [
+        {
+          "field": "diff_mean",
+          "method": "ppo_primary_mean_pnl - rule_based_mean_pnl"
+        }
+      ],
+      "unavailable_fields": [
+        "ppo_median",
+        "paired d_z",
+        "ppo_negative_episodes"
+      ],
+      "caveats": [
+        "No episode-level file; values cannot be recomputed",
+        "Estimator behind cohens_d is not recorded (cohens_d_unspecified)",
+        "RESULT_ANALYSIS.md reports different values for this battery (I-24)"
+      ]
+    },
+    {
+      "id": "compute_bench_phase7",
+      "title": "Phase 7 CPU vs tensor-backend decision throughput",
+      "row_schema": "ComputeBenchRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/compute_bench_phase7.json",
+      "row_count": 3,
+      "output_sha256": "5f6411af497bec43f9394ca3487d679bfa32112b6ce52d96c1c0295b8b9effd3",
+      "source": {
+        "path": "research/results/gpu_acceleration_results.json",
+        "sha256": "c0a67fe9a24dfb04c1164e54b25669b84b9e1eeb14c62173bc27242b4be5446f",
+        "bytes": 2523,
+        "rows": 3
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/gpu_acceleration_results.csv",
+          "sha256": "448f72b8182fac4ef469e941ba771cd409bf1270da71cfb4158571aee06464b1",
+          "check": "CSV identical to JSON benchmarks (CSV omits note, gpu_device, d2h)",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/compute/benchmarks.py",
+      "git_commit": {
+        "value": "76c5c34167cc99fe852d20fc54cc3bc26975bc10",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 19:16:18",
+        "source": "research/results/gpu_acceleration_results.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [
+        {
+          "field": "cuda_available",
+          "method": "top-level hardware_cuda_available in research/results/gpu_acceleration_results.json"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "gpu_* columns ran with execution mode cpu_tensor_emulated on device 'cpu'; CUDA available = False",
+        "One run per population size"
+      ]
+    },
+    {
+      "id": "scaling_phase9",
+      "title": "Phase 9 population scaling (10 ticks)",
+      "row_schema": "ScalingRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/scaling_phase9.json",
+      "row_count": 4,
+      "output_sha256": "f12c06f0d291add2e017cba8b56117305053a0cea119382b34e4b1dbf992f906",
+      "source": {
+        "path": "research/results/scalability_results.json",
+        "sha256": "7fda75ae2912c0303693e73753b297fb12e0f64240dba627b7af80beaa82cb6a",
+        "bytes": 1696,
+        "rows": 4
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/scalability_results.csv",
+          "sha256": "ef4951301da2c94d42a72cb93b41163dce6efb9f9ac4afeab3d4d5e0aa808868",
+          "check": "CSV identical to JSON experiments",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/population/scaling_study.py",
+      "git_commit": {
+        "value": "e4aec1177b1393410b27a3f3b135c668a54a629c",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 18:44:38",
+        "source": "research/results/scalability_results.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [],
+      "unavailable_fields": [],
+      "caveats": []
+    },
+    {
+      "id": "scaling_phase13",
+      "title": "Phase 13 population scaling (15 ticks)",
+      "row_schema": "ScalingRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/scaling_phase13.json",
+      "row_count": 4,
+      "output_sha256": "058edba237346433191abaaa34c6f9b962f3e7ecc79adb922889501ee50df932",
+      "source": {
+        "path": "research/results/comprehensive_scalability_study.json",
+        "sha256": "7391eb23c284555898f4a7076020dabbe5a0b7274e16bc529ef8c2dbc4e29d32",
+        "bytes": 3114,
+        "rows": 4
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/comprehensive_scalability_study.csv",
+          "sha256": "6cc6bb2b0522989b94787dad230f2741a67318ac45273ae714442cffdb353bed",
+          "check": "CSV identical to JSON population_scaling",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/population/comprehensive_scalability_study.py",
+      "git_commit": {
+        "value": "ae70387367746b2d612564e3944bbedb9eb10108",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-11-05 12:52:53",
+        "source": "research/results/comprehensive_scalability_study.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [],
+      "unavailable_fields": [],
+      "caveats": [
+        "decisions_per_sec here is the full simulation loop, not the vectorised kernel of Phase 7 (I-27)",
+        "Hardware recorded: os=Windows x86_64; cpu=Intel 20-Core Processor; gpu=NVIDIA RTX 2000 Ada Generation (8,188 MiB VRAM); driver=595.95; python_version=3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]"
+      ]
+    },
+    {
+      "id": "scaling_milestone3",
+      "title": "Milestone 3 local multi-worker benchmark (10 ticks)",
+      "row_schema": "ScalingRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/scaling_milestone3.json",
+      "row_count": 6,
+      "output_sha256": "2f504774aa0792d93294024cad42d03402a2c954b85197f81c8f74f29c0a5d56",
+      "source": {
+        "path": "research/results/scalability_benchmark_results.json",
+        "sha256": "19c0df43694a57143d62fda880637d038cbff416f97caacf2b9e1a0da435b8eb",
+        "bytes": 3015,
+        "rows": 6
+      },
+      "cross_checks": [
+        {
+          "path": "research/results/scalability_benchmark_results.csv",
+          "sha256": "2aebade25dbf415a4ef3661b25c0ca972d0f36870299c516aab1e06abe5ea1ee",
+          "check": "CSV identical to JSON benchmarks",
+          "passed": true
+        }
+      ],
+      "generating_script": "python/distributed/benchmark.py",
+      "git_commit": {
+        "value": "e4aec1177b1393410b27a3f3b135c668a54a629c",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-10-31 18:24:32",
+        "source": "research/results/scalability_benchmark_results.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [
+        {
+          "field": "speedup_total_runtime",
+          "method": "single-worker total_runtime_seconds / this row's total_runtime_seconds, same num_agents"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "speedup_reported uses simulation time only and excludes communication overhead (I-28)",
+        "Workers are local processes on one machine; no multi-host run exists"
+      ]
+    },
+    {
+      "id": "execution_modes_phase13",
+      "title": "Phase 13 execution-mode comparison",
+      "row_schema": "ExecutionModeRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/execution_modes_phase13.json",
+      "row_count": 3,
+      "output_sha256": "5b3ea0db16fcb03a39b824bc5996427d288ae513ed0f2195438ae716eaf06874",
+      "source": {
+        "path": "research/results/comprehensive_scalability_study.json",
+        "sha256": "7391eb23c284555898f4a7076020dabbe5a0b7274e16bc529ef8c2dbc4e29d32",
+        "bytes": 3114,
+        "rows": 3
+      },
+      "cross_checks": [],
+      "generating_script": "python/population/comprehensive_scalability_study.py",
+      "git_commit": {
+        "value": "ae70387367746b2d612564e3944bbedb9eb10108",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-11-05 12:52:53",
+        "source": "research/results/comprehensive_scalability_study.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [
+        {
+          "field": "efficiency_valid",
+          "method": "0 <= efficiency_reported <= 1"
+        },
+        {
+          "field": "same_workload_as_baseline",
+          "method": "orders_matched equals the single-process row"
+        }
+      ],
+      "unavailable_fields": [],
+      "caveats": [
+        "Batch mode processes a different workload, so its speedup is not comparable (I-26)",
+        "Workers are local processes on one machine; no multi-host run exists"
+      ]
+    },
+    {
+      "id": "feasibility_1m_phase13",
+      "title": "Phase 13 one-million-agent feasibility micro-benchmark",
+      "row_schema": "FeasibilityRow",
+      "study": null,
+      "tier": "primary",
+      "path": "data/feasibility_1m_phase13.json",
+      "row_count": 1,
+      "output_sha256": "6f0a87634b9ebf2dda3ae770c1d73923b5408651c3c3ea8932804af4b9b0b797",
+      "source": {
+        "path": "research/results/comprehensive_scalability_study.json",
+        "sha256": "7391eb23c284555898f4a7076020dabbe5a0b7274e16bc529ef8c2dbc4e29d32",
+        "bytes": 3114,
+        "rows": 1
+      },
+      "cross_checks": [],
+      "generating_script": "python/population/comprehensive_scalability_study.py",
+      "git_commit": {
+        "value": "ae70387367746b2d612564e3944bbedb9eb10108",
+        "source": "git log: last commit touching the source file"
+      },
+      "generated_at": {
+        "value": "2026-11-05 12:52:53",
+        "source": "research/results/comprehensive_scalability_study.json#timestamp"
+      },
+      "seed_range": null,
+      "derived_fields": [],
+      "unavailable_fields": [],
+      "caveats": [
+        "Decision kernel and allocation only; the generated orders were not matched"
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "id": "S1",
+      "title": "Matched-seed scenario comparison",
+      "script": "research/experiments/master_research_runner.py",
+      "n_mm_levels": [
+        5
+      ],
+      "intensities": [
+        0.0,
+        2.0
+      ],
+      "episodes_per_cell": [
+        25
+      ],
+      "horizon_ticks": 100,
+      "shock_tick": 40,
+      "crash_definition": "engine crash flag OR max drawdown >= 5%; recovery right-censored at 60 ticks",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    },
+    {
+      "id": "S2",
+      "title": "Market-maker population sweep",
+      "script": "research/experiments/master_research_runner.py",
+      "n_mm_levels": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        20
+      ],
+      "intensities": [
+        0.0,
+        2.0
+      ],
+      "episodes_per_cell": [
+        20
+      ],
+      "horizon_ticks": 100,
+      "shock_tick": 40,
+      "crash_definition": "engine crash flag OR max drawdown >= 5%; recovery right-censored at 60 ticks",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    },
+    {
+      "id": "S3",
+      "title": "Phase 10 systematic crisis sweep",
+      "script": "python/scenarios/systematic_crisis_research.py",
+      "n_mm_levels": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "intensities": [
+        1.0,
+        2.5
+      ],
+      "episodes_per_cell": [
+        5
+      ],
+      "horizon_ticks": 350,
+      "shock_tick": 100,
+      "crash_definition": "engine crash flag OR (max drawdown >= 2% AND spread expansion >= 3x)",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    },
+    {
+      "id": "S4",
+      "title": "Phase 14 systemic collapse sweep",
+      "script": "python/scenarios/systemic_collapse_hardening.py",
+      "n_mm_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12,
+        16
+      ],
+      "intensities": [
+        1.5,
+        2.5
+      ],
+      "episodes_per_cell": [
+        5
+      ],
+      "horizon_ticks": 350,
+      "shock_tick": 100,
+      "crash_definition": "engine crash flag OR (max drawdown >= 2% AND spread expansion >= 3x)",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    },
+    {
+      "id": "S5",
+      "title": "RESULT_ANALYSIS research battery (legacy)",
+      "script": "python/scenarios/research_battery.py",
+      "n_mm_levels": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "intensities": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "episodes_per_cell": [
+        5
+      ],
+      "horizon_ticks": 1000,
+      "shock_tick": 300,
+      "crash_definition": "engine crash flag only",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    },
+    {
+      "id": "S6",
+      "title": "PPO evaluation on matched seeds",
+      "script": "research/experiments/master_research_runner.py",
+      "n_mm_levels": [
+        5
+      ],
+      "intensities": [
+        2.0
+      ],
+      "episodes_per_cell": [
+        40
+      ],
+      "horizon_ticks": 100,
+      "shock_tick": 40,
+      "crash_definition": "not applicable; control = HOLD every tick, rule-based = alternate limit buy/sell, PPO = greedy policy",
+      "setup_source": "n_mm_levels, intensities, episodes_per_cell derived from the emitted data; horizon, shock tick and crash definition transcribed from the script and pinned by pattern checks in api/ingest.py"
+    }
+  ],
+  "unexported_sources": [
+    {
+      "path": "data/results/analytics_report.json",
+      "sha256": "9e5fbd01ea775f4e2775a9d2faa41d251d1ea9ca059dd7317cd203be9acc4777",
+      "bytes": 1019,
+      "reason": "C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "data/results/analytics_report.md",
+      "sha256": "48fe490afa5e644cb2ee1402e9527948d9be896011d7942d9346f9ead0b27c12",
+      "bytes": 1082,
+      "reason": "C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "data/results/analytics_summary.csv",
+      "sha256": "984f8040ad1b1c7cfe4ae36947c77551a98356a0b8370d2c0d83af316565e396",
+      "bytes": 207,
+      "reason": "C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "data/results/crisis_simulation_dashboard.html",
+      "sha256": "05f27df5f5896e09af03a1be4204f08e4bf14a1c97a79e6465b82404cb9596bf",
+      "bytes": 4883821,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/crisis_simulation_dashboard.png",
+      "sha256": "a6b7380acac019263b9cf3c0874dea6b89568c7bbfe5e2800b65b650e2c3a25f",
+      "bytes": 1148721,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/depth_decay_curves.html",
+      "sha256": "5e24bcbd3746e061f7eb19bf2963c147b7a15438d7969b8429342fe3213c2783",
+      "bytes": 4859920,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/depth_decay_curves.png",
+      "sha256": "3eae557a40532cb0c0361df962606e23f2f47c2310835ad16ab56054435717f3",
+      "bytes": 223329,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/econometric_analysis.json",
+      "sha256": "460e64fb0d7b84abb276102a3e242db4955067f857e17fe6eb5b35480e575ecf",
+      "bytes": 23484,
+      "reason": "byte-identical duplicate of research/results/statistical_analysis.json; legacy econometrics output; not exported"
+    },
+    {
+      "path": "data/results/market_maker_resilience_curve.html",
+      "sha256": "5a053102aaa8675b2e7242cc1606564939d95b153f12fa6f750834142429ca69",
+      "bytes": 4859399,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/market_maker_resilience_curve.png",
+      "sha256": "cef30311af0d9f93f24c4aa5e06c4447f530ebbbec34644bcaaddb35039efdb4",
+      "bytes": 219091,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/market_maker_resilience_sweep.json",
+      "sha256": "4e8d2993f6fa6134d2fdf92d7e6485b62fba44836f5c4b941c124c0e509793a4",
+      "bytes": 541,
+      "reason": "legacy single-run (n=1) summary; not exported"
+    },
+    {
+      "path": "data/results/ppo_market_maker.pt",
+      "sha256": "b6b6bdfc9b70439ea59010df41230b96c49803dd6d3197b6f16e03baf6e2348c",
+      "bytes": 140281,
+      "reason": "PyTorch checkpoint (binary)"
+    },
+    {
+      "path": "data/results/research/best_research_ppo.pt",
+      "sha256": "c264bd990ba4512680c990d93fec10fa073d8e3058933b23f9b368e448247d96",
+      "bytes": 140335,
+      "reason": "PyTorch checkpoint (binary)"
+    },
+    {
+      "path": "data/results/research/phase_transition_heatmap.png",
+      "sha256": "88e3d5b15ade53bd4db01167f90a16ddd9f8711541816a8e474d8f436a17be04",
+      "bytes": 182068,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/research/policy_comparison_boxplots.png",
+      "sha256": "5a8785530bfd8a2144c0d0196751cd03f283378b0f7c32ebdafaaef4de176268",
+      "bytes": 107468,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/research/research_dashboard.html",
+      "sha256": "8a9cb53aaf974991216405abca3698aab13775514df5a9ab2fa5ec5f08303c88",
+      "bytes": 4913024,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/research/rl_learning_curves_bands.png",
+      "sha256": "312c00ccf55fb1b9d0b1bd2ef2b4fa7e0b18b73dcbab292be22e47178c49bc26",
+      "bytes": 233580,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/scenario_comparison.json",
+      "sha256": "856c08ac4374ade16888cd5eae21284363380a6020cc9f0ba818bdd915356f83",
+      "bytes": 2622,
+      "reason": "legacy single-run (n=1) summary; not exported"
+    },
+    {
+      "path": "data/results/spread_expansion_time_series.html",
+      "sha256": "0cf5cc643b976e4b17300feb076688b1baac08864591a77d2d6dd4fd4a2cd4e7",
+      "bytes": 4866869,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/spread_expansion_time_series.png",
+      "sha256": "08f315ed416eb75ac3e9f7003aaf66cbdfb930a63c9f0983b87621ff2fcc8044",
+      "bytes": 494033,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/crisis_simulation_dashboard.html",
+      "sha256": "43f4bbd053790024c1c3c21901ccbc09ce84baa4760de7c75c32431ee988fef2",
+      "bytes": 4883933,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/crisis_simulation_dashboard.png",
+      "sha256": "f030d816fd00c9d858075de8289f4c09c511507db5821478466886fb90c2b9fa",
+      "bytes": 1296026,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/depth_decay_curves.html",
+      "sha256": "dc5e1d49f274053f49a09da1ac312b5cb7d945b13fdc297263afa381fe596126",
+      "bytes": 4859547,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/depth_decay_curves.png",
+      "sha256": "c1117bee5a2d8a98e06d8de6cacdc73350036a07749c004d6e19fab1fd11888f",
+      "bytes": 223884,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/econometric_analysis.json",
+      "sha256": "8f10a06120cfda310266928bd3778e490bf0f568f58a77ff56a41c537fbba1fd",
+      "bytes": 3692,
+      "reason": "fixture written by python/scenarios/run_test_1_0.py"
+    },
+    {
+      "path": "data/results/test_1.0/market_maker_resilience_curve.html",
+      "sha256": "34d29f085b96f93c988e88f34f378654c3ec0fc421bf6d61a591367736640d5d",
+      "bytes": 4859530,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/market_maker_resilience_curve.png",
+      "sha256": "f06985cac796c2529814f581014ad8b38b694aa85d7b6126e1b2790ad161b225",
+      "bytes": 212996,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/market_maker_resilience_sweep.json",
+      "sha256": "7e64fe46be66c461dcb72bb3d9a3101628316aca23129df6514fe040a5dea47a",
+      "bytes": 1111,
+      "reason": "fixture written by python/scenarios/run_test_1_0.py"
+    },
+    {
+      "path": "data/results/test_1.0/scenario_comparison.json",
+      "sha256": "63bab1cfeef00365d21e064bc5cb2c72fd8d04eda2e77ca1fc81b6af3c29b7e8",
+      "bytes": 2590,
+      "reason": "fixture written by python/scenarios/run_test_1_0.py"
+    },
+    {
+      "path": "data/results/test_1.0/spread_expansion_time_series.html",
+      "sha256": "ce1b7b6bbe8c4f418c4c097d52c9230a39bf56c59b2739d0fbe774cba52228d6",
+      "bytes": 4866949,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_1.0/spread_expansion_time_series.png",
+      "sha256": "69c17ad388fdece250676cd4c8806f2ec06359d8df153e011da6a42a4e4b0a4e",
+      "bytes": 651446,
+      "reason": "pre-rendered figure; cannot be traced to numbers"
+    },
+    {
+      "path": "data/results/test_cli_econometrics.json",
+      "sha256": "528b1162e9361cd81c5d61e16c7fafaf39e0e6b63c939c8775167ae9fe108bdc",
+      "bytes": 23780,
+      "reason": "fixture written by tests/test_cli.py"
+    },
+    {
+      "path": "data/results/test_mini_ppo.pt",
+      "sha256": "bdee047b10f26b88a8f6c62ef7d0643fcc3e23ded02e3181cbc54610b9a037fb",
+      "bytes": 140119,
+      "reason": "PyTorch checkpoint (binary)"
+    },
+    {
+      "path": "data/results/test_unit_analytics_report.json",
+      "sha256": "9e5fbd01ea775f4e2775a9d2faa41d251d1ea9ca059dd7317cd203be9acc4777",
+      "bytes": 1019,
+      "reason": "byte-identical duplicate of data/results/analytics_report.json; C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "data/results/test_unit_analytics_report.md",
+      "sha256": "48fe490afa5e644cb2ee1402e9527948d9be896011d7942d9346f9ead0b27c12",
+      "bytes": 1082,
+      "reason": "byte-identical duplicate of data/results/analytics_report.md; C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "data/results/test_unit_analytics_summary.csv",
+      "sha256": "984f8040ad1b1c7cfe4ae36947c77551a98356a0b8370d2c0d83af316565e396",
+      "bytes": 207,
+      "reason": "byte-identical duplicate of data/results/analytics_summary.csv; C++ unit-test fixture written by tests/test_analytics.cpp"
+    },
+    {
+      "path": "research/results/experiment_manifest.json",
+      "sha256": "ecb2502f578b83294b8af4b347e1fdf67d77c89989ecf7621560a83d80ca777c",
+      "bytes": 1327,
+      "reason": "provenance input: supplies git_commit / generated_at for the artifacts it lists"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+num_agents,num_workers,single_process,num_ticks,simulation_runtime_seconds,orders_per_second,events_per_second,memory_mb,cpu_utilization_pct,speedup,parallel_efficiency_pct
+100,1,True,10,0.0108,202422.8,202422.8,39.27,0.0,1.0,100.0
+1000,1,True,10,0.0836,152157.0,152157.0,49.11,34.1,1.0,100.0
+10000,1,True,10,0.834,152703.5,152703.5,149.48,13.6,1.0,100.0
+10000,2,False,10,0.8627,147632.8,147632.8,159.2,5.8,0.967,48.3
+10000,4,False,10,0.8151,156243.6,156243.6,158.82,16.0,1.023,25.6
+10000,8,False,10,0.8095,157330.7,157330.7,161.0,13.2,1.03,12.9

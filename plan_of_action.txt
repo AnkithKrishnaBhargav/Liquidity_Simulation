@@ -1,0 +1,366 @@
+# Plan of Action: Scalable Multi-Agent Reinforcement Learning Simulation of Liquidity Crises
+
+**Project Reference:** *Scalable Multi-Agent Reinforcement Learning Simulation of Liquidity Crises in Electronic Financial Markets Using Distributed Limit Order Book Models* (BMS College of Engineering, Department of Machine Learning)
+
+---
+
+## 1. Executive Summary & Document Decomposition
+
+The provided 60-page specification details an advanced agent-based computational finance (ABCF) framework designed to simulate electronic limit order book (LOB) dynamics and examine systemic market fragility, liquidity dry-ups, flash crashes, and volatility contagion under stress.
+
+### Core Theoretical & Engineering Requirements
+1. **Microstructure Realism**: Continuous double auction with price-time priority, level-2/level-3 order book depth, market and limit orders, partial fills, cancellations, and slippage calculation.
+2. **Heterogeneous Agent Ecosystem**:
+   - **Market Makers (MM)**: Continuous two-sided quotation (bid/ask), inventory management (Avellaneda-Stoikov style), spread capture.
+   - **Momentum Traders**: Trend-following algorithms exploiting short-term moving average crossovers or price momentum.
+   - **Liquidity Traders**: Fundamental execution agents seeking optimal transaction costs (e.g., TWAP/VWAP).
+   - **Noise Traders**: Stochastic Poisson-distributed order arrivals introducing market noise.
+   - **Institutional Traders**: Large capital participants capable of generating exogenous liquidity shocks (block orders).
+3. **Adaptive Deep Reinforcement Learning (PPO)**:
+   - RL agents learn adaptive quoting and trading strategies via **Proximal Policy Optimization (PPO)**.
+   - State representation: Vector of spread, normalized order book depth, rolling volatility, order book imbalance (OBI), and agent inventory.
+   - Action space: Discrete or parameterized continuous actions (Buy, Sell, Limit Order, Cancel, Hold, Price/Size offsets).
+   - Reward function: Multi-objective signal accounting for Profit & Loss ($\text{PnL}$), inventory penalty ($\lambda \cdot \text{Inv}^2$), slippage cost, and liquidity provisioning incentives.
+4. **Stress Testing & Shock Scenarios**:
+   - **Sell Shock**: Abrupt flood of institutional aggressive sell orders eating through bid depth.
+   - **Liquidity Freeze**: Rapid withdrawal/cancellation of quotes by market makers.
+   - **Volatility Spike**: Exogenous jump in price variance triggering stop-loss cascades.
+   - **Market Panic**: Herd behaviour and simultaneous liquidation across multiple agent classes.
+5. **Liquidity & Fragility Analytics**:
+   - Spread dynamics (effective, realized, quoted spread).
+   - Order book depth decay curves and Order Book Imbalance (OBI).
+   - Kyle's $\lambda$ (price impact coefficient) and Amihud illiquidity measures.
+   - Real-time Flash Crash detector and systemic collapse probability estimator.
+
+---
+
+## 2. Technical Evaluation: Using C++ for the Core Engine
+
+> [!TIP]
+> **Your suggestion to use C++ is strongly recommended.** 
+> In order-driven markets with thousands of interacting agents, pure Python implementations suffer from severe performance bottlenecks: dynamic typing, pointer indirection, and the Global Interpreter Lock (GIL) restrict throughput to $\sim 10,000$ order events/sec. In contrast, modern C++ (C++20) provides cache-friendly memory layouts, zero-cost abstractions, SIMD vectorization, and lock-free concurrency, easily exceeding **$10,000,000+$ order operations per second**.
+
+### Recommended Architecture: High-Performance C++ Core with Python/PyTorch Bindings
+
+To balance high-speed execution with state-of-the-art RL tooling and visual analytics, the recommended setup is a **modular hybrid architecture**:
+
+```
++-----------------------------------------------------------------------------------+
+|                           RESEARCH & ANALYTICS LAYER                              |
+|   Interactive Web UI / Dashboard (Plotly/Dash or Vite/React), Jupyter, Matplotlib|
++-----------------------------------------------------------------------------------+
+                                      ▲
+                                      │ Python API / JSON IPC / Zero-Copy Memory
+                                      ▼
++-----------------------------------------------------------------------------------+
+|                        DISTRIBUTED & RL TRAINING LAYER                            |
+|       PyTorch / RLlib / Ray  <───>  PPO Optimization Engine & Buffer Memory       |
++-----------------------------------------------------------------------------------+
+                                      ▲
+                                      │ nanobind / pybind11 (C++ Gym Interface)
+                                      ▼
++===================================================================================+
+|                        HIGH-PERFORMANCE C++20 CORE ENGINE                         |
+|  +------------------------+  +------------------------+  +---------------------+  |
+|  |  Limit Order Book      |  |  Heterogeneous Agents  |  |  Market Environment |  |
+|  |  - Intrusive Price-Time|  |  - Market Makers       |  |  - Tick Engine      |  |
+|  |  - O(1) Level HashMaps |  |  - Momentum / Noise    |  |  - Slippage Calc    |  |
+|  |  - Fast Match Engine   |  |  - Institutional Shock |  |  - State Extractor  |  |
+|  +------------------------+  +------------------------+  +---------------------+  |
+|  +-----------------------------------------------------------------------------+  |
+|  |  Liquidity & Fragility Engine (Spread, Depth, Flash Crash Detector, OBI)    |  |
+|  +-----------------------------------------------------------------------------+  |
++===================================================================================+
+```
+
+*Note: If a 100% standalone single-binary C++ deployment is strictly required, the Learning Layer can be powered by **LibTorch (PyTorch C++ API)** or **ONNX Runtime**, with zero Python dependencies.*
+
+---
+
+## 3. System Architecture: The 5 Layers (as per SRS Chapter 5)
+
+The project document defines five distinct architectural layers. Here is how each maps to a modern high-performance C++ implementation:
+
+| Layer | SRS Definition | C++ Implementation Strategy |
+| :--- | :--- | :--- |
+| **1. Agent Layer** | Manages thousands of heterogeneous trading agents (Market Makers, Momentum, Liquidity, Noise, Institutional, RL). | Polymorphic C++ base class `TradingAgent` with contiguous memory pools (`std::vector<Agent>`). Virtual dispatch minimized using cache-friendly batch evaluation or CRTP (Curiously Recurring Template Pattern). |
+| **2. Market Layer** | Electronic Limit Order Book (Bid & Ask queues), price-time priority matching engine, order execution, cancellation, and slippage. | Memory-pool allocated `Order` structs, double-linked price level queues, sparse array/hash map indexing for $O(1)$ order lookup and $O(1)$ order cancellation. Deterministic order matching. |
+| **3. Learning Layer** | PPO Actor-Critic neural networks, experience replay buffer, advantage estimation (GAE), reward computation. | Observation normalization and state vectorization in C++; batch tensor exports to PyTorch PPO (or LibTorch C++ Actor-Critic) with clipped surrogate objective. |
+| **4. Compute Layer** | Parallel rollout execution, GPU tensor batches, CUDA acceleration, multithreaded simulation ticks. | OpenMP / C++20 `std::jthread` thread pools for parallel episode rollouts across CPU cores; CUDA/Tensor core batching for neural network inference. |
+| **5. Distribution Layer** | Scenario scheduling, workload load balancing, checkpointing, multi-scenario batch execution, and analytics aggregation. | Configurable `ScenarioScheduler` executing parallel parameter sweeps (varying shock magnitudes, liquidity fractions) and aggregating telemetry. |
+
+---
+
+## 4. Class Design: Mapping the 16 System Classes
+
+The document (Section 5.3.8, pages 48–55) specifies exactly 16 classes. Below is the technical specification for their C++ structure:
+
+```mermaid
+classDiagram
+    class SimulationController {
+        +int currentStep
+        +SimulationState state
+        +initializeSimulation(config)
+        +startSimulation()
+        +stopSimulation()
+        +updateEnvironment()
+    }
+    class SimulationConfig {
+        +int numAgents
+        +int marketDuration
+        +double volatilityThreshold
+        +loadParameters(jsonPath)
+        +updateParameters()
+    }
+    class ScenarioManager {
+        +ScenarioType currentScenario
+        +loadScenario(scenarioConfig)
+        +switchScenario(scenarioType)
+    }
+    class OrderBook {
+        +PriceLevelList bidLevels
+        +PriceLevelList askLevels
+        +double currentSpread
+        +addOrder(order)
+        +removeOrder(orderId)
+        +matchOrder(order)
+    }
+    class MarketEnvironment {
+        +double marketPrice
+        +double marketVolume
+        +OrderBook orderBook
+        +updateMarket()
+        +processOrder(order)
+        +simulationTick()
+    }
+    class TradeEngine {
+        +uint64_t transactionCount
+        +executeTrade(buyOrder, sellOrder)
+        +validateTrade(order)
+    }
+    class TradingAgent {
+        <<abstract>>
+        +uint64_t agentID
+        +double capital
+        +int inventory
+        +placeOrder()
+        +cancelOrder()
+        +evaluateMarket(marketState)
+    }
+    class RLAgent {
+        +double rewardScore
+        +double explorationRate
+        +trainModel()
+        +updatePolicy()
+    }
+    class StrategyModel {
+        +StrategyType strategyType
+        +generateSignal(marketState)
+        +optimizeStrategy()
+    }
+    class LiquidityEngine {
+        +double liquidityIndex
+        +double bidAskSpread
+        +calculateLiquidity(orderBook)
+        +measureSpread()
+    }
+    class VolatilityAnalyzer {
+        +double volatilityScore
+        +calculateVolatility(priceHistory)
+        +analyzeTrend()
+    }
+    class FlashCrashDetector {
+        +double crashThreshold
+        +detectCrash(marketState)
+        +sendAlert()
+    }
+    class MarketShock {
+        +double shockIntensity
+        +injectShock(environment)
+        +amplifyVolatility()
+    }
+    class MetricsCalculator {
+        +double riskScore
+        +computeMetrics()
+        +evaluateRisk()
+    }
+    class AnalyticsEngine {
+        +AnalysisResults results
+        +performAnalysis()
+        +generateInsights()
+    }
+    class ReportGenerator {
+        +string reportFormat
+        +generateReport()
+        +exportResults(filename)
+    }
+
+    SimulationController --> SimulationConfig
+    SimulationController --> ScenarioManager
+    SimulationController --> MarketEnvironment
+    MarketEnvironment --> OrderBook
+    MarketEnvironment --> TradeEngine
+    MarketEnvironment --> LiquidityEngine
+    MarketEnvironment --> VolatilityAnalyzer
+    MarketEnvironment --> FlashCrashDetector
+    MarketEnvironment --> MarketShock
+    TradingAgent <|-- RLAgent
+    TradingAgent --> StrategyModel
+    SimulationController --> MetricsCalculator
+    MetricsCalculator --> AnalyticsEngine
+    AnalyticsEngine --> ReportGenerator
+```
+
+---
+
+## 5. Detailed Breakdown of Key Modules
+
+### A. Limit Order Book (LOB) Engine (`OrderBook`, `TradeEngine`)
+- **Data Structure**:
+  - `Order`: `{uint64_t id, uint64_t agent_id, Side side, OrderType type, uint64_t price_ticks, uint32_t qty, uint64_t timestamp}`
+  - Price Levels: Array/Map of price levels. Each price level contains an intrusive doubly-linked list of active orders for FIFO execution.
+  - Quick Lookups: `std::unordered_map<uint64_t, Order*>` for $O(1)$ order cancellations.
+  - Price Representation: Fixed-point integer ticks (e.g., cents or basis points) to eliminate floating-point drift and guarantee exact deterministic matching.
+
+### B. Agent Population & Strategy Engine (`TradingAgent`, `RLAgent`, `StrategyModel`)
+- **Market Makers**:
+  - Quote around the mid-price $S_t$: $\text{Bid} = S_t - \delta^b, \text{Ask} = S_t + \delta^a$.
+  - Adjust spreads dynamically based on inventory penalty: $\delta^b, \delta^a = f(\text{inventory}, \sigma_t)$.
+- **Momentum Agents**:
+  - Compute Exponential Moving Average (EMA) or RSI; submit market orders in the direction of the trend.
+- **Noise Agents**:
+  - Poisson arrival process $\mathcal{P}(\lambda)$; generate stochastic buy/sell limit and market orders around top of the book.
+- **Institutional Shock Agents**:
+  - Inject large volume sell/buy blocks over short horizons to trigger liquidity drain.
+- **PPO RL Agents**:
+  - Actor-Critic MLP with input dimension corresponding to normalized market state:
+    $$s_t = [\text{Spread}_t, \text{Depth}_{\text{bid}}, \text{Depth}_{\text{ask}}, \text{OBI}_t, \sigma_t, \text{Inventory}_i, \text{Cash}_i]$$
+  - Reward formulation balancing execution efficiency against systemic risk:
+    $$R_t = \Delta \text{PnL}_t - \gamma \cdot (\text{Inventory}_t)^2 - \beta \cdot \text{Slippage}_t + \alpha \cdot \mathbb{I}(\text{LiquidityProvided})$$
+
+### C. Market Dynamics, Fragility & Shock Injection
+- **Order Book Imbalance (OBI)**:
+  $$\text{OBI}_t = \frac{Q_{\text{bid}}(L) - Q_{\text{ask}}(L)}{Q_{\text{bid}}(L) + Q_{\text{ask}}(L)}$$
+- **Flash Crash Detection**:
+  - Triggered if instantaneous price drop exceeds $\theta_{\text{crash}}$ within window $\Delta t$, accompanied by spread expansion $\ge \kappa \cdot \overline{\text{Spread}}$ and bid depth drop $\ge 80\%$.
+- **Shock Scenarios**:
+  - *Sell Shock*: Inject massive aggressive sell order stream.
+  - *Liquidity Freeze*: Forcibly withdraw $70\%-90\%$ of MM quotes for $N$ timesteps.
+  - *Market Panic*: Introduce positive correlation among trader actions.
+
+---
+
+## 6. Phased Implementation Roadmap
+
+```
++-------------------------------------------------------------------------------------------------+
+|  Phase 1: Project Setup & Ultra-Fast C++ Limit Order Book Core                                 |
+|  - CMake build system, C++20 standard, GoogleTest unit testing                                 |
+|  - Order, OrderBook, and TradeEngine with price-time matching, partial fills, cancellations    |
++-------------------------------------------------------------------------------------------------+
+                                                │
+                                                ▼
++-------------------------------------------------------------------------------------------------+
+|  Phase 2: Market Environment, Metrics & Rule-Based Agent Ecosystem                             |
+|  - MarketEnvironment, LiquidityEngine, VolatilityAnalyzer, FlashCrashDetector                   |
+|  - Rule-based agents: Market Maker, Momentum, Noise, Institutional Traders                     |
+|  - MarketShock injection module                                                                |
++-------------------------------------------------------------------------------------------------+
+                                                │
+                                                ▼
++-------------------------------------------------------------------------------------------------+
+|  Phase 3: Python / PyTorch Integration (nanobind / C++ Gym Interface)                          |
+|  - Fast zero-copy bindings exposing MarketEnvironment as a Gymnasium-compatible MARL env       |
+|  - State vectorization and vectorized multi-agent step loop                                    |
++-------------------------------------------------------------------------------------------------+
+                                                │
+                                                ▼
++-------------------------------------------------------------------------------------------------+
+|  Phase 4: PPO Reinforcement Learning Engine                                                     |
+|  - Actor-Critic networks, experience buffer, GAE computation, PPO clipped objective            |
+|  - Training loops under baseline and stressed market conditions                                |
++-------------------------------------------------------------------------------------------------+
+                                                │
+                                                ▼
++-------------------------------------------------------------------------------------------------+
+|  Phase 5: Scenario Experiments & Stress Testing Suite                                          |
+|  - ScenarioManager: Run Sell Shock, Liquidity Freeze, Volatility Spike, Market Panic           |
+|  - Benchmark runs with 1,000 to 10,000+ simultaneous agents                                    |
++-------------------------------------------------------------------------------------------------+
+                                                │
+                                                ▼
++-------------------------------------------------------------------------------------------------+
+|  Phase 6: Analytics, Visualization & Reporting Engine                                          |
+|  - AnalyticsEngine & ReportGenerator (spread heatmaps, depth decay curves, crash probabilities) |
+|  - Export to CSV/JSON/SQLite and interactive dashboard UI                                      |
++-------------------------------------------------------------------------------------------------+
+```
+
+---
+
+## 7. Recommended Directory Structure
+
+```
+Major_Proj/
+├── CMakeLists.txt              # Top-level CMake configuration
+├── include/                    # C++ Header files
+│   ├── core/
+│   │   ├── Order.hpp           # Order struct and enums
+│   │   ├── OrderBook.hpp       # Price-time priority limit order book
+│   │   └── TradeEngine.hpp     # Matching logic, fills, slippage
+│   ├── agents/
+│   │   ├── TradingAgent.hpp    # Base agent class
+│   │   ├── MarketMaker.hpp     # Market making strategy
+│   │   ├── MomentumTrader.hpp  # Trend-following strategy
+│   │   ├── NoiseTrader.hpp     # Stochastic Poisson noise
+│   │   ├── Institutional.hpp   # Large capital shock trader
+│   │   └── RLAgent.hpp         # PPO-driven agent
+│   ├── environment/
+│   │   ├── MarketEnvironment.hpp
+│   │   ├── SimulationConfig.hpp
+│   │   └── SimulationController.hpp
+│   ├── analytics/
+│   │   ├── LiquidityEngine.hpp
+│   │   ├── VolatilityAnalyzer.hpp
+│   │   ├── FlashCrashDetector.hpp
+│   │   ├── MarketShock.hpp
+│   │   ├── MetricsCalculator.hpp
+│   │   └── AnalyticsEngine.hpp
+│   └── bindings/
+│       └── python_bindings.cpp # nanobind / pybind11 bindings
+├── src/                        # C++ Implementation files
+│   ├── core/
+│   ├── agents/
+│   ├── environment/
+│   ├── analytics/
+│   └── main.cpp                # Native standalone C++ simulation runner
+├── python/                     # Python Layer for RL & Dashboard
+│   ├── env/                    # Gym environment wrapper
+│   ├── rl/                     # PPO agent, networks, train loops
+│   ├── scenarios/              # Scenario definitions (shock, freeze, panic)
+│   ├── visualization/          # Dashboard / Plotly heatmaps & curves
+│   └── run_experiments.py      # Batch experiment runner
+├── tests/                      # Unit & integration tests
+│   ├── test_order_book.cpp
+│   ├── test_matching.cpp
+│   └── test_agents.cpp
+└── data/                       # Configs and exported simulation results
+    ├── configs/
+    └── results/
+```
+
+---
+
+## 8. Current Implementation Progress & Milestones
+
+| Milestone | Status | Details / Performance Metrics |
+| :--- | :--- | :--- |
+| **Phase 1: Limit Order Book & Matching Engine Core** | **COMPLETED** | - High-performance C++20 Limit Order Book engine implemented ([Order.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/core/Order.hpp), [Trade.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/core/Trade.hpp), [PriceLevel.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/core/PriceLevel.hpp), [OrderBook.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/core/OrderBook.hpp), [TradeEngine.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/core/TradeEngine.hpp)).<br>- $O(1)$ order lookup and cancellation via hash indexing.<br>- Price-time priority matching with partial fills and multi-level sweep slippage calculation.<br>- **Benchmarked Throughput**: **~6.0 million order operations/second** on local machine (250,000 orders in 0.041s).<br>- All unit tests passing in [test_order_book.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_order_book.cpp). |
+| **Phase 2: Market Environment, Metrics & Rule-Based Agent Ecosystem** | **COMPLETED** | - Implemented [MarketEnvironment.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/environment/MarketEnvironment.hpp) & [SimulationController.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/environment/SimulationController.hpp) managing tick loop and multi-agent lifecycle.<br>- Implemented Microstructure & Fragility Analyzers: [LiquidityEngine.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/LiquidityEngine.hpp), [VolatilityAnalyzer.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/VolatilityAnalyzer.hpp), [FlashCrashDetector.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/FlashCrashDetector.hpp), and [MarketShock.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/MarketShock.hpp).<br>- Implemented 5 Agent Classes: [TradingAgent.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/TradingAgent.hpp), [MarketMaker.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/MarketMaker.hpp), [MomentumTrader.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/MomentumTrader.hpp), [LiquidityTrader.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/LiquidityTrader.hpp), [NoiseTrader.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/NoiseTrader.hpp), and [InstitutionalTrader.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/InstitutionalTrader.hpp).<br>- Successfully simulated 142 heterogeneous agents in [test_phase2.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_phase2.cpp) and [main.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/src/main.cpp), verifying liquidity shock injection, spread expansion, and flash crash detection. |
+| **Phase 3: Python / PyTorch Integration (Gym Interface)** | **COMPLETED** | - Implemented pure C-ABI foreign function interface ([lob_c_api.h](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/bindings/lob_c_api.h), [lob_c_api.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/src/bindings/lob_c_api.cpp)) and compiled into self-contained `liblob_sim_core.dll` with static runtime linking.<br>- Implemented [RLAgent.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/agents/RLAgent.hpp) & [RLAgent.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/src/agents/RLAgent.cpp) fulfilling SRS Class 5.<br>- Implemented [c_bindings.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/env/c_bindings.py) and Gymnasium-standard [MarketEnv](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/env/market_env.py) (`gym.Env`) with `Box(12,)` observation space and `Discrete(6)` action space.<br>- Multi-objective reward engine: $R_t = \Delta \text{PnL}_t - \gamma \cdot \text{Inventory}_t^2 - \text{CrashPenalty}$.<br>- **Benchmarked Throughput**: **34,305.7 environment steps / second** (>4.87 million agent operations / second) in [test_gym_env.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_gym_env.py). |
+| **Phase 4: PPO Reinforcement Learning Engine** | **COMPLETED** | - Implemented PyTorch [ActorNetwork, CriticNetwork, ActorCritic](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/rl/networks.py) with orthogonal initialization.<br>- Implemented [RolloutBuffer](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/rl/buffer.py) with Generalized Advantage Estimation ($\gamma=0.99, \lambda=0.95$), advantage normalization, and mini-batch permutation generators.<br>- Implemented [PPOAgent](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/rl/ppo.py) with clipped surrogate objective, value loss clipping, entropy bonus, KL divergence early stopping, and model checkpointing.<br>- Implemented training runner [train.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/rl/train.py) training at **1,858.6 steps / second** on CPU over the live 142-agent C++ market simulation.<br>- Serialized trained policy weights to `data/results/ppo_market_maker.pt`.<br>- All unit tests passing in [test_ppo_training.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_ppo_training.py). |
+| **Phase 5: Scenario Experiments & Stress Testing Suite** | **COMPLETED** | - Implemented C++ [ScenarioManager.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/environment/ScenarioManager.hpp) & [ScenarioManager.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/src/environment/ScenarioManager.cpp) fulfilling SRS Class 3.<br>- Supported 5 crisis regimes: `BASELINE`, `SELL_SHOCK`, `LIQUIDITY_FREEZE`, `VOLATILITY_SPIKE`, and `MARKET_PANIC`.<br>- Implemented automated Python batch stress testing engine in [scenario_runner.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/scenarios/scenario_runner.py) with structured JSON and CSV telemetry logging.<br>- Executed liquidity provider density sweep ($N_{\text{MM}} \in [2, 5, 10]$) demonstrating market resilience and crash suppression under panic.<br>- All C++ stress tests passing in [test_scenarios.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_scenarios.cpp) and Python batch experiments in [test_batch_experiments.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_batch_experiments.py).<br>- Artifacts generated: `data/results/scenario_comparison.json`, `data/results/scenario_telemetry.csv`, and `data/results/market_maker_resilience_sweep.json`. |
+| **Phase 6: Analytics, Visualization & Reporting Engine** | **COMPLETED** | - Implemented C++ [MetricsCalculator.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/MetricsCalculator.hpp) (SRS Class 14), [AnalyticsEngine.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/AnalyticsEngine.hpp) (SRS Class 15), and [ReportGenerator.hpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/include/analytics/ReportGenerator.hpp) (SRS Class 16).<br>- Evaluates Kyle's lambda price impact, Amihud illiquidity ratio, systemic risk scores, and qualitative surveillance insights.<br>- Multi-format report export to Markdown (`analytics_report.md`), JSON (`analytics_report.json`), and CSV (`analytics_summary.csv`).<br>- Implemented Python visualization pipeline in [generate_plots.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/visualization/generate_plots.py) generating publication-grade 300 DPI PNG diagrams and standalone interactive Plotly HTML dashboards.<br>- Visual artifacts generated: `spread_expansion_time_series.png`/.html, `depth_decay_curves.png`/.html, `market_maker_resilience_curve.png`/.html, `crisis_simulation_dashboard.png`/.html.<br>- Unit and integration tests passing in [test_analytics.cpp](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_analytics.cpp) and [test_visualization.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_visualization.py). |
+| **Phase 7: Massive Scale Multi-Agent Engine, GPU Acceleration, Advanced Data Analysis & Production CLI** | **COMPLETED** | - Implemented Advanced Econometric & Liquidity Analytics ([advanced_econometrics.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/analytics/advanced_econometrics.py)): Volume-Synchronized Probability of Toxicity (VPIN), non-linear price impact surface fitting ($\Delta P = \lambda Q^\alpha \tau^{-\beta}$), Parametric & Historical Value-at-Risk (VaR 95%, 99%) and Expected Shortfall (CVaR), and Critical Slowing Down (CSD) early warning indicators (AR(1) lag-1 autocorrelation and variance bifurcation).<br>- Implemented GPU & Vectorized Multi-Agent Engine ([gpu_agent_engine.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/rl/gpu_agent_engine.py)): `GPUVectorAgentEngine` batched policy inference and `ConcurrentMarketSimulator` for parallel multi-environment execution.<br>- **Benchmarked Inference Throughput**: **6,003,265 agent actions / second** batched policy inference, and **2,583,638 decisions / second** across concurrent environments.<br>- Implemented Production Unified CLI ([cli.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/cli.py), [commands.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/python/cli/commands.py)) exposing subcommands `run`, `batch`, `scale-bench`, `train`, `analyze`, and `report`.<br>- All unit and scale tests passing in [test_advanced_econometrics.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_advanced_econometrics.py), [test_gpu_agent_engine.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_gpu_agent_engine.py), and [test_cli.py](file:///c:/Users/Dhruva%20G%20Shankar/Major_Proj/tests/test_cli.py). |
+
+

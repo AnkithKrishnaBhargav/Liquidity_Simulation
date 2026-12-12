@@ -1,0 +1,5 @@
+{"id":"execution_modes_phase13","row_schema":"ExecutionModeRow","contract_version":"1.1.0","rows":[
+{"mode":"Single_Process_CPU","label":"Single Process CPU","workers":1,"runtime_sec":0.5808,"orders_matched":55585,"orders_per_sec":95709.7,"speedup_reported":1.0,"efficiency_reported":1.0,"efficiency_valid":true,"same_workload_as_baseline":true},
+{"mode":"Multiprocessing_2_Workers","label":"Multiprocessing 2 Workers","workers":2,"runtime_sec":0.7537,"orders_matched":55585,"orders_per_sec":73753.4,"speedup_reported":0.77,"efficiency_reported":0.39,"efficiency_valid":true,"same_workload_as_baseline":true},
+{"mode":"Batch_4_Concurrent_Markets","label":"Batch 4 Concurrent Markets","workers":2,"runtime_sec":0.0525,"orders_matched":4005,"orders_per_sec":76250.1,"speedup_reported":44.23,"efficiency_reported":22.11,"efficiency_valid":false,"same_workload_as_baseline":false}
+]}

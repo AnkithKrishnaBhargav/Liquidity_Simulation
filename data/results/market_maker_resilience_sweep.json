@@ -1,0 +1,23 @@
+[
+  {
+    "num_market_makers": 2,
+    "avg_spread": 100.10670000000002,
+    "min_liquidity_index": 0.0072499950504900015,
+    "max_drawdown_percent": 56.95741175295821,
+    "crash_ticks": 61
+  },
+  {
+    "num_market_makers": 5,
+    "avg_spread": 0.0767,
+    "min_liquidity_index": 0.527086814086814,
+    "max_drawdown_percent": 19.1,
+    "crash_ticks": 60
+  },
+  {
+    "num_market_makers": 10,
+    "avg_spread": 0.0731,
+    "min_liquidity_index": 0.5929772773037995,
+    "max_drawdown_percent": 0.4996067909515659,
+    "crash_ticks": 0
+  }
+]

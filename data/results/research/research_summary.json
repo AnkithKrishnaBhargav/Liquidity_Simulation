@@ -1,0 +1,56 @@
+{
+  "mode": "full_production",
+  "total_execution_seconds": 227.87076299998444,
+  "total_execution_minutes": 3.7978460499997406,
+  "phase_transition_grid_points": 100,
+  "raw_episodes_recorded": 500,
+  "rl_seeds_trained": 4,
+  "hypothesis_testing": {
+    "num_eval_episodes": 100,
+    "no_action_mean_pnl": 0.0,
+    "no_action_std_pnl": 0.0,
+    "no_action_mean_drawdown": 0.0,
+    "rule_based_mean_pnl": 173.30159999986878,
+    "rule_based_std_pnl": 179.48565522303602,
+    "rule_based_mean_drawdown": 6.228709874903774e-05,
+    "ppo_primary_mean_pnl": 288.15785000015984,
+    "ppo_primary_std_pnl": 56.570687358033716,
+    "ppo_primary_mean_drawdown": 5.6887895860617676e-05,
+    "ppo_aggregate_mean_pnl": 301.149199999978,
+    "ppo_aggregate_std_pnl": 83.8717200692364,
+    "welch_t_stat_vs_rule_based": 6.072625559880258,
+    "welch_p_val_vs_rule_based": "1.5629e-08",
+    "paired_t_stat_vs_rule_based": 6.136304844720691,
+    "paired_p_val_vs_rule_based": "1.7493e-08",
+    "ks_stat_vs_rule_based": 0.53,
+    "ks_p_val_vs_rule_based": "3.3571e-13",
+    "cohens_d_vs_rule_based": 0.8587989425996172,
+    "welch_t_stat_vs_no_action": 50.68233285539107,
+    "welch_p_val_vs_no_action": "< 1e-16",
+    "ppo_beats_rule_based": true,
+    "ppo_beats_no_action": true
+  },
+  "econometrics": {
+    "vpin_mean": 0.9419580831364041,
+    "vpin_max": 1.0,
+    "vpin_status": "valid",
+    "surface_fit": {
+      "lambda_coeff": 0.0001086702956911428,
+      "alpha_power": 0.15027261170559436,
+      "beta_power": -0.3009248823831402,
+      "r_squared": 0.1900430204521948
+    },
+    "tail_risk": {
+      "var_95": 0.0009985521824278365,
+      "cvar_95": 0.0017979735808957393,
+      "var_99": 0.0017915800552046335,
+      "cvar_99": 0.004075695400660262,
+      "max_loss": 0.04733430721054077,
+      "downside_deviation": 0.0012719795974899726
+    },
+    "csd_summary": {
+      "max_ar1": 0.819631989110552,
+      "bifurcation_risk": true
+    }
+  }
+}

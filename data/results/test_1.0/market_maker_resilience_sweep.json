@@ -1,0 +1,44 @@
+[
+  {
+    "num_market_makers": 1,
+    "avg_spread": 1100.1115,
+    "min_liquidity_index": 0.005749995050490001,
+    "max_drawdown_percent": 99.95001749387714,
+    "crash_ticks": 61
+  },
+  {
+    "num_market_makers": 2,
+    "avg_spread": 0.0902,
+    "min_liquidity_index": 0.5250010173422592,
+    "max_drawdown_percent": 0.6522945965951148,
+    "crash_ticks": 0
+  },
+  {
+    "num_market_makers": 5,
+    "avg_spread": 0.096,
+    "min_liquidity_index": 0.5592309278350516,
+    "max_drawdown_percent": 19.04404779761012,
+    "crash_ticks": 60
+  },
+  {
+    "num_market_makers": 10,
+    "avg_spread": 0.062400000000000004,
+    "min_liquidity_index": 0.5886100369102147,
+    "max_drawdown_percent": 0.45382976752801707,
+    "crash_ticks": 0
+  },
+  {
+    "num_market_makers": 15,
+    "avg_spread": 0.07170000000000001,
+    "min_liquidity_index": 0.6226675862731904,
+    "max_drawdown_percent": 0.375,
+    "crash_ticks": 0
+  },
+  {
+    "num_market_makers": 20,
+    "avg_spread": 0.08290000000000002,
+    "min_liquidity_index": 0.4537616747781365,
+    "max_drawdown_percent": 0.8195582719822199,
+    "crash_ticks": 0
+  }
+]

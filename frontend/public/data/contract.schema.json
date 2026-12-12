@@ -1,0 +1,2586 @@
+{
+  "contract_version": "1.1.0",
+  "schemas": {
+    "SweepEpisode": {
+      "additionalProperties": false,
+      "properties": {
+        "study": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "title": "Study",
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "n_mm": {
+          "title": "N Mm",
+          "type": "integer"
+        },
+        "intensity": {
+          "title": "Intensity",
+          "type": "number"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "episode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode"
+        },
+        "crashed": {
+          "title": "Crashed",
+          "type": "boolean"
+        },
+        "max_drawdown": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Drawdown"
+        },
+        "peak_spread": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Peak Spread"
+        },
+        "peak_spread_sentinel": {
+          "title": "Peak Spread Sentinel",
+          "type": "boolean"
+        },
+        "recovered": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovered"
+        },
+        "recovery_ticks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Ticks"
+        },
+        "right_censored": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Right Censored"
+        }
+      },
+      "required": [
+        "study",
+        "regime",
+        "n_mm",
+        "intensity",
+        "seed",
+        "episode",
+        "crashed",
+        "max_drawdown",
+        "peak_spread",
+        "peak_spread_sentinel",
+        "recovered",
+        "recovery_ticks",
+        "right_censored"
+      ],
+      "title": "SweepEpisode",
+      "type": "object"
+    },
+    "SweepCell": {
+      "additionalProperties": false,
+      "properties": {
+        "study": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "title": "Study",
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "n_mm": {
+          "title": "N Mm",
+          "type": "integer"
+        },
+        "intensity": {
+          "title": "Intensity",
+          "type": "number"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "k": {
+          "title": "K",
+          "type": "integer"
+        },
+        "collapse_prob": {
+          "title": "Collapse Prob",
+          "type": "number"
+        },
+        "wilson_lo": {
+          "title": "Wilson Lo",
+          "type": "number"
+        },
+        "wilson_hi": {
+          "title": "Wilson Hi",
+          "type": "number"
+        },
+        "wilson_source": {
+          "enum": [
+            "file",
+            "computed"
+          ],
+          "title": "Wilson Source",
+          "type": "string"
+        },
+        "max_drawdown": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Drawdown"
+        },
+        "peak_spread": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Peak Spread"
+        },
+        "peak_spread_sentinel": {
+          "title": "Peak Spread Sentinel",
+          "type": "boolean"
+        },
+        "depth_depletion": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Depth Depletion"
+        },
+        "recovery_gap_ticks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Gap Ticks"
+        },
+        "recovery_gap_ci_lo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Gap Ci Lo"
+        },
+        "recovery_gap_ci_hi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Gap Ci Hi"
+        },
+        "price_recovery_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price Recovery Rate"
+        },
+        "liquidity_recovery_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Liquidity Recovery Rate"
+        },
+        "price_recovery_ticks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price Recovery Ticks"
+        },
+        "liquidity_recovery_ticks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Liquidity Recovery Ticks"
+        },
+        "kyle_lambda": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kyle Lambda"
+        }
+      },
+      "required": [
+        "study",
+        "regime",
+        "n_mm",
+        "intensity",
+        "n",
+        "k",
+        "collapse_prob",
+        "wilson_lo",
+        "wilson_hi",
+        "wilson_source",
+        "max_drawdown",
+        "peak_spread",
+        "peak_spread_sentinel",
+        "depth_depletion",
+        "recovery_gap_ticks",
+        "recovery_gap_ci_lo",
+        "recovery_gap_ci_hi",
+        "price_recovery_rate",
+        "liquidity_recovery_rate",
+        "price_recovery_ticks",
+        "liquidity_recovery_ticks",
+        "kyle_lambda"
+      ],
+      "title": "SweepCell",
+      "type": "object"
+    },
+    "AblationRow": {
+      "additionalProperties": false,
+      "properties": {
+        "study": {
+          "const": "S4",
+          "title": "Study",
+          "type": "string"
+        },
+        "config": {
+          "title": "Config",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "intensity": {
+          "title": "Intensity",
+          "type": "number"
+        },
+        "n_mm": {
+          "title": "N Mm",
+          "type": "integer"
+        },
+        "n_institutional": {
+          "title": "N Institutional",
+          "type": "integer"
+        },
+        "n_momentum": {
+          "title": "N Momentum",
+          "type": "integer"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "k": {
+          "title": "K",
+          "type": "integer"
+        },
+        "collapse_prob": {
+          "title": "Collapse Prob",
+          "type": "number"
+        },
+        "wilson_lo": {
+          "title": "Wilson Lo",
+          "type": "number"
+        },
+        "wilson_hi": {
+          "title": "Wilson Hi",
+          "type": "number"
+        },
+        "wilson_source": {
+          "enum": [
+            "file",
+            "computed"
+          ],
+          "title": "Wilson Source",
+          "type": "string"
+        },
+        "max_drawdown": {
+          "title": "Max Drawdown",
+          "type": "number"
+        },
+        "spread_expansion": {
+          "title": "Spread Expansion",
+          "type": "number"
+        },
+        "depth_depletion": {
+          "title": "Depth Depletion",
+          "type": "number"
+        },
+        "recovery_gap_reported": {
+          "title": "Recovery Gap Reported",
+          "type": "number"
+        },
+        "recovery_gap_reliable": {
+          "title": "Recovery Gap Reliable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "study",
+        "config",
+        "label",
+        "regime",
+        "intensity",
+        "n_mm",
+        "n_institutional",
+        "n_momentum",
+        "n",
+        "k",
+        "collapse_prob",
+        "wilson_lo",
+        "wilson_hi",
+        "wilson_source",
+        "max_drawdown",
+        "spread_expansion",
+        "depth_depletion",
+        "recovery_gap_reported",
+        "recovery_gap_reliable"
+      ],
+      "title": "AblationRow",
+      "type": "object"
+    },
+    "ScalingRow": {
+      "additionalProperties": false,
+      "properties": {
+        "study": {
+          "enum": [
+            "phase9_population",
+            "phase13_population",
+            "milestone3_workers"
+          ],
+          "title": "Study",
+          "type": "string"
+        },
+        "population_size": {
+          "title": "Population Size",
+          "type": "integer"
+        },
+        "num_workers": {
+          "title": "Num Workers",
+          "type": "integer"
+        },
+        "num_ticks": {
+          "title": "Num Ticks",
+          "type": "integer"
+        },
+        "init_runtime_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Init Runtime Sec"
+        },
+        "sim_runtime_sec": {
+          "title": "Sim Runtime Sec",
+          "type": "number"
+        },
+        "total_runtime_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Runtime Sec"
+        },
+        "orders": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Orders"
+        },
+        "orders_cancelled": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Orders Cancelled"
+        },
+        "orders_per_sec": {
+          "title": "Orders Per Sec",
+          "type": "number"
+        },
+        "events_per_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Events Per Sec"
+        },
+        "decisions_per_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decisions Per Sec"
+        },
+        "memory_mb": {
+          "title": "Memory Mb",
+          "type": "number"
+        },
+        "cpu_utilization_pct": {
+          "title": "Cpu Utilization Pct",
+          "type": "number"
+        },
+        "speedup_reported": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speedup Reported"
+        },
+        "speedup_total_runtime": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speedup Total Runtime"
+        },
+        "parallel_efficiency_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parallel Efficiency Pct"
+        },
+        "comm_overhead_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Comm Overhead Ms"
+        }
+      },
+      "required": [
+        "study",
+        "population_size",
+        "num_workers",
+        "num_ticks",
+        "init_runtime_sec",
+        "sim_runtime_sec",
+        "total_runtime_sec",
+        "orders",
+        "orders_cancelled",
+        "orders_per_sec",
+        "events_per_sec",
+        "decisions_per_sec",
+        "memory_mb",
+        "cpu_utilization_pct",
+        "speedup_reported",
+        "speedup_total_runtime",
+        "parallel_efficiency_pct",
+        "comm_overhead_ms"
+      ],
+      "title": "ScalingRow",
+      "type": "object"
+    },
+    "ExecutionModeRow": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "title": "Mode",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "workers": {
+          "title": "Workers",
+          "type": "integer"
+        },
+        "runtime_sec": {
+          "title": "Runtime Sec",
+          "type": "number"
+        },
+        "orders_matched": {
+          "title": "Orders Matched",
+          "type": "integer"
+        },
+        "orders_per_sec": {
+          "title": "Orders Per Sec",
+          "type": "number"
+        },
+        "speedup_reported": {
+          "title": "Speedup Reported",
+          "type": "number"
+        },
+        "efficiency_reported": {
+          "title": "Efficiency Reported",
+          "type": "number"
+        },
+        "efficiency_valid": {
+          "title": "Efficiency Valid",
+          "type": "boolean"
+        },
+        "same_workload_as_baseline": {
+          "title": "Same Workload As Baseline",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "label",
+        "workers",
+        "runtime_sec",
+        "orders_matched",
+        "orders_per_sec",
+        "speedup_reported",
+        "efficiency_reported",
+        "efficiency_valid",
+        "same_workload_as_baseline"
+      ],
+      "title": "ExecutionModeRow",
+      "type": "object"
+    },
+    "ComputeBenchRow": {
+      "additionalProperties": false,
+      "properties": {
+        "num_agents": {
+          "title": "Num Agents",
+          "type": "integer"
+        },
+        "num_market_makers": {
+          "title": "Num Market Makers",
+          "type": "integer"
+        },
+        "num_noise_traders": {
+          "title": "Num Noise Traders",
+          "type": "integer"
+        },
+        "num_iterations": {
+          "title": "Num Iterations",
+          "type": "integer"
+        },
+        "total_decisions": {
+          "title": "Total Decisions",
+          "type": "integer"
+        },
+        "cpu_runtime_sec": {
+          "title": "Cpu Runtime Sec",
+          "type": "number"
+        },
+        "cpu_latency_ms": {
+          "title": "Cpu Latency Ms",
+          "type": "number"
+        },
+        "cpu_decisions_per_sec": {
+          "title": "Cpu Decisions Per Sec",
+          "type": "number"
+        },
+        "cpu_memory_mb": {
+          "title": "Cpu Memory Mb",
+          "type": "number"
+        },
+        "gpu_runtime_sec": {
+          "title": "Gpu Runtime Sec",
+          "type": "number"
+        },
+        "gpu_latency_ms": {
+          "title": "Gpu Latency Ms",
+          "type": "number"
+        },
+        "gpu_decisions_per_sec": {
+          "title": "Gpu Decisions Per Sec",
+          "type": "number"
+        },
+        "gpu_memory_mb": {
+          "title": "Gpu Memory Mb",
+          "type": "number"
+        },
+        "speedup": {
+          "title": "Speedup",
+          "type": "number"
+        },
+        "gpu_execution_mode": {
+          "title": "Gpu Execution Mode",
+          "type": "string"
+        },
+        "gpu_device": {
+          "title": "Gpu Device",
+          "type": "string"
+        },
+        "cuda_available": {
+          "title": "Cuda Available",
+          "type": "boolean"
+        },
+        "d2h_transfer_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "D2H Transfer Sec"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num_agents",
+        "num_market_makers",
+        "num_noise_traders",
+        "num_iterations",
+        "total_decisions",
+        "cpu_runtime_sec",
+        "cpu_latency_ms",
+        "cpu_decisions_per_sec",
+        "cpu_memory_mb",
+        "gpu_runtime_sec",
+        "gpu_latency_ms",
+        "gpu_decisions_per_sec",
+        "gpu_memory_mb",
+        "speedup",
+        "gpu_execution_mode",
+        "gpu_device",
+        "cuda_available",
+        "d2h_transfer_sec",
+        "note"
+      ],
+      "title": "ComputeBenchRow",
+      "type": "object"
+    },
+    "FeasibilityRow": {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "title": "Agents",
+          "type": "integer"
+        },
+        "allocation_time_sec": {
+          "title": "Allocation Time Sec",
+          "type": "number"
+        },
+        "buffer_memory_mb": {
+          "title": "Buffer Memory Mb",
+          "type": "number"
+        },
+        "decision_time_sec": {
+          "title": "Decision Time Sec",
+          "type": "number"
+        },
+        "decisions_per_sec": {
+          "title": "Decisions Per Sec",
+          "type": "number"
+        },
+        "orders_generated": {
+          "title": "Orders Generated",
+          "type": "integer"
+        },
+        "feasible": {
+          "title": "Feasible",
+          "type": "boolean"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agents",
+        "allocation_time_sec",
+        "buffer_memory_mb",
+        "decision_time_sec",
+        "decisions_per_sec",
+        "orders_generated",
+        "feasible",
+        "recommendation"
+      ],
+      "title": "FeasibilityRow",
+      "type": "object"
+    },
+    "EconometricsSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "source_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Seed"
+        },
+        "seed_crashed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Seed Crashed"
+        },
+        "max_drawdown": {
+          "title": "Max Drawdown",
+          "type": "number"
+        },
+        "drawdown_censored": {
+          "title": "Drawdown Censored",
+          "type": "boolean"
+        },
+        "drawdown_series": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Drawdown Series",
+          "type": "array"
+        },
+        "kyle_lambda": {
+          "title": "Kyle Lambda",
+          "type": "number"
+        },
+        "kyle_se": {
+          "title": "Kyle Se",
+          "type": "number"
+        },
+        "kyle_t": {
+          "title": "Kyle T",
+          "type": "number"
+        },
+        "kyle_p": {
+          "title": "Kyle P",
+          "type": "number"
+        },
+        "kyle_r2": {
+          "title": "Kyle R2",
+          "type": "number"
+        },
+        "kyle_ci_lo": {
+          "title": "Kyle Ci Lo",
+          "type": "number"
+        },
+        "kyle_ci_hi": {
+          "title": "Kyle Ci Hi",
+          "type": "number"
+        },
+        "kyle_n": {
+          "title": "Kyle N",
+          "type": "integer"
+        },
+        "amihud_ratio": {
+          "title": "Amihud Ratio",
+          "type": "number"
+        },
+        "amihud_median": {
+          "title": "Amihud Median",
+          "type": "number"
+        },
+        "amihud_n": {
+          "title": "Amihud N",
+          "type": "integer"
+        },
+        "vpin_mean": {
+          "title": "Vpin Mean",
+          "type": "number"
+        },
+        "vpin_max": {
+          "title": "Vpin Max",
+          "type": "number"
+        },
+        "vpin_alert": {
+          "title": "Vpin Alert",
+          "type": "boolean"
+        },
+        "var_95": {
+          "title": "Var 95",
+          "type": "number"
+        },
+        "var_99": {
+          "title": "Var 99",
+          "type": "number"
+        },
+        "cvar_95": {
+          "title": "Cvar 95",
+          "type": "number"
+        },
+        "cvar_99": {
+          "title": "Cvar 99",
+          "type": "number"
+        },
+        "max_loss": {
+          "title": "Max Loss",
+          "type": "number"
+        },
+        "downside_deviation": {
+          "title": "Downside Deviation",
+          "type": "number"
+        },
+        "csd_max_ar1": {
+          "title": "Csd Max Ar1",
+          "type": "number"
+        },
+        "csd_final_ar1": {
+          "title": "Csd Final Ar1",
+          "type": "number"
+        },
+        "csd_pre_shock_max_ar1": {
+          "title": "Csd Pre Shock Max Ar1",
+          "type": "number"
+        },
+        "csd_post_shock_max_ar1": {
+          "title": "Csd Post Shock Max Ar1",
+          "type": "number"
+        },
+        "csd_lead_time_ticks": {
+          "title": "Csd Lead Time Ticks",
+          "type": "integer"
+        },
+        "csd_bifurcation_risk": {
+          "title": "Csd Bifurcation Risk",
+          "type": "boolean"
+        },
+        "csd_early_warning_valid": {
+          "title": "Csd Early Warning Valid",
+          "type": "boolean"
+        },
+        "surface_lambda": {
+          "title": "Surface Lambda",
+          "type": "number"
+        },
+        "surface_alpha": {
+          "title": "Surface Alpha",
+          "type": "number"
+        },
+        "surface_beta": {
+          "title": "Surface Beta",
+          "type": "number"
+        },
+        "surface_r2": {
+          "title": "Surface R2",
+          "type": "number"
+        },
+        "surface_n": {
+          "title": "Surface N",
+          "type": "integer"
+        },
+        "surface_residual_sd": {
+          "title": "Surface Residual Sd",
+          "type": "number"
+        },
+        "surface_status": {
+          "title": "Surface Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "regime",
+        "source_seed",
+        "seed_crashed",
+        "max_drawdown",
+        "drawdown_censored",
+        "drawdown_series",
+        "kyle_lambda",
+        "kyle_se",
+        "kyle_t",
+        "kyle_p",
+        "kyle_r2",
+        "kyle_ci_lo",
+        "kyle_ci_hi",
+        "kyle_n",
+        "amihud_ratio",
+        "amihud_median",
+        "amihud_n",
+        "vpin_mean",
+        "vpin_max",
+        "vpin_alert",
+        "var_95",
+        "var_99",
+        "cvar_95",
+        "cvar_99",
+        "max_loss",
+        "downside_deviation",
+        "csd_max_ar1",
+        "csd_final_ar1",
+        "csd_pre_shock_max_ar1",
+        "csd_post_shock_max_ar1",
+        "csd_lead_time_ticks",
+        "csd_bifurcation_risk",
+        "csd_early_warning_valid",
+        "surface_lambda",
+        "surface_alpha",
+        "surface_beta",
+        "surface_r2",
+        "surface_n",
+        "surface_residual_sd",
+        "surface_status"
+      ],
+      "title": "EconometricsSummary",
+      "type": "object"
+    },
+    "PPOEpisode": {
+      "additionalProperties": false,
+      "properties": {
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "episode": {
+          "title": "Episode",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "control_pnl": {
+          "title": "Control Pnl",
+          "type": "number"
+        },
+        "control_inventory": {
+          "title": "Control Inventory",
+          "type": "integer"
+        },
+        "rule_pnl": {
+          "title": "Rule Pnl",
+          "type": "number"
+        },
+        "rule_inventory": {
+          "title": "Rule Inventory",
+          "type": "integer"
+        },
+        "ppo_pnl": {
+          "title": "Ppo Pnl",
+          "type": "number"
+        },
+        "ppo_inventory": {
+          "title": "Ppo Inventory",
+          "type": "integer"
+        },
+        "diff_ppo_vs_rule": {
+          "title": "Diff Ppo Vs Rule",
+          "type": "number"
+        }
+      },
+      "required": [
+        "regime",
+        "episode",
+        "seed",
+        "control_pnl",
+        "control_inventory",
+        "rule_pnl",
+        "rule_inventory",
+        "ppo_pnl",
+        "ppo_inventory",
+        "diff_ppo_vs_rule"
+      ],
+      "title": "PPOEpisode",
+      "type": "object"
+    },
+    "PPOEvalSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "study": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "title": "Study",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "ALL",
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "values_from": {
+          "enum": [
+            "file",
+            "recomputed"
+          ],
+          "title": "Values From",
+          "type": "string"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "sd_ddof": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sd Ddof"
+        },
+        "control_mean": {
+          "title": "Control Mean",
+          "type": "number"
+        },
+        "control_sd": {
+          "title": "Control Sd",
+          "type": "number"
+        },
+        "rule_mean": {
+          "title": "Rule Mean",
+          "type": "number"
+        },
+        "rule_sd": {
+          "title": "Rule Sd",
+          "type": "number"
+        },
+        "ppo_mean": {
+          "title": "Ppo Mean",
+          "type": "number"
+        },
+        "ppo_sd": {
+          "title": "Ppo Sd",
+          "type": "number"
+        },
+        "ppo_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Median"
+        },
+        "ppo_aggregate_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Aggregate Mean"
+        },
+        "ppo_aggregate_sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Aggregate Sd"
+        },
+        "diff_mean": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Diff Mean"
+        },
+        "welch_t": {
+          "title": "Welch T",
+          "type": "number"
+        },
+        "welch_p": {
+          "title": "Welch P",
+          "type": "number"
+        },
+        "paired_t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paired T"
+        },
+        "paired_p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Paired P"
+        },
+        "ks_stat": {
+          "title": "Ks Stat",
+          "type": "number"
+        },
+        "ks_p": {
+          "title": "Ks P",
+          "type": "number"
+        },
+        "cohens_d_paired": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cohens D Paired"
+        },
+        "cohens_d_pooled": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cohens D Pooled"
+        },
+        "cohens_d_unspecified": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cohens D Unspecified"
+        },
+        "ppo_vs_control_t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Vs Control T"
+        },
+        "ppo_vs_control_p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Vs Control P"
+        },
+        "ppo_vs_control_p_is_upper_bound": {
+          "title": "Ppo Vs Control P Is Upper Bound",
+          "type": "boolean"
+        },
+        "ppo_negative_episodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ppo Negative Episodes"
+        }
+      },
+      "required": [
+        "study",
+        "scope",
+        "values_from",
+        "n",
+        "sd_ddof",
+        "control_mean",
+        "control_sd",
+        "rule_mean",
+        "rule_sd",
+        "ppo_mean",
+        "ppo_sd",
+        "ppo_median",
+        "ppo_aggregate_mean",
+        "ppo_aggregate_sd",
+        "diff_mean",
+        "welch_t",
+        "welch_p",
+        "paired_t",
+        "paired_p",
+        "ks_stat",
+        "ks_p",
+        "cohens_d_paired",
+        "cohens_d_pooled",
+        "cohens_d_unspecified",
+        "ppo_vs_control_t",
+        "ppo_vs_control_p",
+        "ppo_vs_control_p_is_upper_bound",
+        "ppo_negative_episodes"
+      ],
+      "title": "PPOEvalSummary",
+      "type": "object"
+    },
+    "TickTelemetry": {
+      "additionalProperties": false,
+      "properties": {
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "tick": {
+          "title": "Tick",
+          "type": "integer"
+        },
+        "mid": {
+          "title": "Mid",
+          "type": "number"
+        },
+        "bid": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid"
+        },
+        "ask": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask"
+        },
+        "spread": {
+          "title": "Spread",
+          "type": "number"
+        },
+        "book_empty": {
+          "title": "Book Empty",
+          "type": "boolean"
+        },
+        "bid_depth_l1": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid Depth L1"
+        },
+        "bid_depth_l2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid Depth L2"
+        },
+        "bid_depth_l3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid Depth L3"
+        },
+        "bid_depth_l4": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid Depth L4"
+        },
+        "bid_depth_l5": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bid Depth L5"
+        },
+        "ask_depth_l1": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask Depth L1"
+        },
+        "ask_depth_l2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask Depth L2"
+        },
+        "ask_depth_l3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask Depth L3"
+        },
+        "ask_depth_l4": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask Depth L4"
+        },
+        "ask_depth_l5": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ask Depth L5"
+        },
+        "liquidity_index": {
+          "title": "Liquidity Index",
+          "type": "number"
+        },
+        "crash_flag": {
+          "title": "Crash Flag",
+          "type": "boolean"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Volume"
+        },
+        "total_trades": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Trades"
+        },
+        "inventory": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inventory"
+        },
+        "pnl": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pnl"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Action"
+        }
+      },
+      "required": [
+        "regime",
+        "tick",
+        "mid",
+        "bid",
+        "ask",
+        "spread",
+        "book_empty",
+        "bid_depth_l1",
+        "bid_depth_l2",
+        "bid_depth_l3",
+        "bid_depth_l4",
+        "bid_depth_l5",
+        "ask_depth_l1",
+        "ask_depth_l2",
+        "ask_depth_l3",
+        "ask_depth_l4",
+        "ask_depth_l5",
+        "liquidity_index",
+        "crash_flag",
+        "volume",
+        "total_trades",
+        "inventory",
+        "pnl",
+        "action"
+      ],
+      "title": "TickTelemetry",
+      "type": "object"
+    },
+    "DepthSnapshotRow": {
+      "additionalProperties": false,
+      "properties": {
+        "episode": {
+          "title": "Episode",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "tick": {
+          "title": "Tick",
+          "type": "integer"
+        },
+        "regime": {
+          "enum": [
+            "BASELINE",
+            "SELL_SHOCK",
+            "LIQUIDITY_FREEZE",
+            "VOLATILITY_SPIKE",
+            "MARKET_PANIC"
+          ],
+          "title": "Regime",
+          "type": "string"
+        },
+        "intensity": {
+          "title": "Intensity",
+          "type": "number"
+        },
+        "shock_tick": {
+          "title": "Shock Tick",
+          "type": "integer"
+        },
+        "stage": {
+          "enum": [
+            "pre_shock",
+            "shock_onset",
+            "crisis_freeze",
+            "recovery",
+            "post_shock"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        },
+        "bid_depth": {
+          "title": "Bid Depth",
+          "type": "number"
+        },
+        "ask_depth": {
+          "title": "Ask Depth",
+          "type": "number"
+        },
+        "cum_bid_depth": {
+          "title": "Cum Bid Depth",
+          "type": "number"
+        },
+        "cum_ask_depth": {
+          "title": "Cum Ask Depth",
+          "type": "number"
+        },
+        "cum_total_depth": {
+          "title": "Cum Total Depth",
+          "type": "number"
+        }
+      },
+      "required": [
+        "episode",
+        "seed",
+        "tick",
+        "regime",
+        "intensity",
+        "shock_tick",
+        "stage",
+        "level",
+        "bid_depth",
+        "ask_depth",
+        "cum_bid_depth",
+        "cum_ask_depth",
+        "cum_total_depth"
+      ],
+      "title": "DepthSnapshotRow",
+      "type": "object"
+    },
+    "DatasetEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "row_schema": {
+          "enum": [
+            "SweepEpisode",
+            "SweepCell",
+            "AblationRow",
+            "ScalingRow",
+            "ExecutionModeRow",
+            "ComputeBenchRow",
+            "FeasibilityRow",
+            "EconometricsSummary",
+            "PPOEpisode",
+            "PPOEvalSummary",
+            "TickTelemetry",
+            "DepthSnapshotRow"
+          ],
+          "title": "Row Schema",
+          "type": "string"
+        },
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "row_schema",
+        "contract_version",
+        "rows"
+      ],
+      "title": "DatasetEnvelope",
+      "type": "object"
+    },
+    "Manifest": {
+      "$defs": {
+        "CrossCheck": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "sha256": {
+              "title": "Sha256",
+              "type": "string"
+            },
+            "check": {
+              "title": "Check",
+              "type": "string"
+            },
+            "passed": {
+              "title": "Passed",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "check",
+            "passed"
+          ],
+          "title": "CrossCheck",
+          "type": "object"
+        },
+        "DatasetEntry": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "row_schema": {
+              "enum": [
+                "SweepEpisode",
+                "SweepCell",
+                "AblationRow",
+                "ScalingRow",
+                "ExecutionModeRow",
+                "ComputeBenchRow",
+                "FeasibilityRow",
+                "EconometricsSummary",
+                "PPOEpisode",
+                "PPOEvalSummary",
+                "TickTelemetry",
+                "DepthSnapshotRow"
+              ],
+              "title": "Row Schema",
+              "type": "string"
+            },
+            "study": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Study"
+            },
+            "tier": {
+              "enum": [
+                "primary",
+                "legacy",
+                "fixture"
+              ],
+              "title": "Tier",
+              "type": "string"
+            },
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "row_count": {
+              "title": "Row Count",
+              "type": "integer"
+            },
+            "output_sha256": {
+              "title": "Output Sha256",
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/SourceFile"
+            },
+            "cross_checks": {
+              "items": {
+                "$ref": "#/$defs/CrossCheck"
+              },
+              "title": "Cross Checks",
+              "type": "array"
+            },
+            "generating_script": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Generating Script"
+            },
+            "git_commit": {
+              "$ref": "#/$defs/Provenance"
+            },
+            "generated_at": {
+              "$ref": "#/$defs/Provenance"
+            },
+            "seed_range": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SeedRange"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "derived_fields": {
+              "items": {
+                "$ref": "#/$defs/DerivedField"
+              },
+              "title": "Derived Fields",
+              "type": "array"
+            },
+            "unavailable_fields": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Unavailable Fields",
+              "type": "array"
+            },
+            "caveats": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Caveats",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "row_schema",
+            "study",
+            "tier",
+            "path",
+            "row_count",
+            "output_sha256",
+            "source",
+            "cross_checks",
+            "generating_script",
+            "git_commit",
+            "generated_at",
+            "seed_range",
+            "derived_fields",
+            "unavailable_fields",
+            "caveats"
+          ],
+          "title": "DatasetEntry",
+          "type": "object"
+        },
+        "DerivedField": {
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "title": "Field",
+              "type": "string"
+            },
+            "method": {
+              "title": "Method",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "method"
+          ],
+          "title": "DerivedField",
+          "type": "object"
+        },
+        "Provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source"
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "title": "Provenance",
+          "type": "object"
+        },
+        "SeedRange": {
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "title": "Min",
+              "type": "integer"
+            },
+            "max": {
+              "title": "Max",
+              "type": "integer"
+            },
+            "count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Count"
+            },
+            "contiguous": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Contiguous"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "count",
+            "contiguous",
+            "source"
+          ],
+          "title": "SeedRange",
+          "type": "object"
+        },
+        "SourceFile": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "sha256": {
+              "title": "Sha256",
+              "type": "string"
+            },
+            "bytes": {
+              "title": "Bytes",
+              "type": "integer"
+            },
+            "rows": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rows"
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "rows"
+          ],
+          "title": "SourceFile",
+          "type": "object"
+        },
+        "StudySetup": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "script": {
+              "title": "Script",
+              "type": "string"
+            },
+            "n_mm_levels": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "N Mm Levels",
+              "type": "array"
+            },
+            "intensities": {
+              "items": {
+                "type": "number"
+              },
+              "title": "Intensities",
+              "type": "array"
+            },
+            "episodes_per_cell": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Episodes Per Cell",
+              "type": "array"
+            },
+            "horizon_ticks": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Horizon Ticks"
+            },
+            "shock_tick": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Shock Tick"
+            },
+            "crash_definition": {
+              "title": "Crash Definition",
+              "type": "string"
+            },
+            "setup_source": {
+              "title": "Setup Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "script",
+            "n_mm_levels",
+            "intensities",
+            "episodes_per_cell",
+            "horizon_ticks",
+            "shock_tick",
+            "crash_definition",
+            "setup_source"
+          ],
+          "title": "StudySetup",
+          "type": "object"
+        },
+        "UnexportedSource": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "sha256": {
+              "title": "Sha256",
+              "type": "string"
+            },
+            "bytes": {
+              "title": "Bytes",
+              "type": "integer"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "reason"
+          ],
+          "title": "UnexportedSource",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "generated_at": {
+          "title": "Generated At",
+          "type": "string"
+        },
+        "generator": {
+          "title": "Generator",
+          "type": "string"
+        },
+        "repo_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Repo Commit"
+        },
+        "repo_dirty": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Repo Dirty"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/$defs/DatasetEntry"
+          },
+          "title": "Datasets",
+          "type": "array"
+        },
+        "studies": {
+          "items": {
+            "$ref": "#/$defs/StudySetup"
+          },
+          "title": "Studies",
+          "type": "array"
+        },
+        "unexported_sources": {
+          "items": {
+            "$ref": "#/$defs/UnexportedSource"
+          },
+          "title": "Unexported Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "generated_at",
+        "generator",
+        "repo_commit",
+        "repo_dirty",
+        "datasets",
+        "studies",
+        "unexported_sources"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "ReconciliationReport": {
+      "$defs": {
+        "Fact": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "topic": {
+              "enum": [
+                "test_count",
+                "throughput",
+                "threshold",
+                "philox",
+                "study_table",
+                "ppo",
+                "econometrics"
+              ],
+              "title": "Topic",
+              "type": "string"
+            },
+            "claim": {
+              "title": "Claim",
+              "type": "string"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit"
+            },
+            "status": {
+              "enum": [
+                "discrepancy",
+                "consistent",
+                "unverified",
+                "extraction_failed"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "inconsistency_ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Inconsistency Ref"
+            },
+            "observations": {
+              "items": {
+                "$ref": "#/$defs/Observation"
+              },
+              "title": "Observations",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "topic",
+            "claim",
+            "unit",
+            "status",
+            "inconsistency_ref",
+            "observations"
+          ],
+          "title": "Fact",
+          "type": "object"
+        },
+        "Observation": {
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "enum": [
+                "reference",
+                "claim",
+                "context"
+              ],
+              "title": "Role",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value"
+            },
+            "display": {
+              "title": "Display",
+              "type": "string"
+            },
+            "comparator": {
+              "enum": [
+                "eq",
+                "gte",
+                "lte"
+              ],
+              "title": "Comparator",
+              "type": "string"
+            },
+            "agrees": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Agrees"
+            },
+            "source": {
+              "$ref": "#/$defs/SourceRef"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Note"
+            }
+          },
+          "required": [
+            "role",
+            "value",
+            "display",
+            "comparator",
+            "agrees",
+            "source",
+            "note"
+          ],
+          "title": "Observation",
+          "type": "object"
+        },
+        "SourceRef": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "doc",
+                "data",
+                "code",
+                "static_count"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "line": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Line"
+            },
+            "locator": {
+              "title": "Locator",
+              "type": "string"
+            },
+            "excerpt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Excerpt"
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "line",
+            "locator",
+            "excerpt"
+          ],
+          "title": "SourceRef",
+          "type": "object"
+        },
+        "StatusCounts": {
+          "additionalProperties": false,
+          "properties": {
+            "discrepancy": {
+              "title": "Discrepancy",
+              "type": "integer"
+            },
+            "consistent": {
+              "title": "Consistent",
+              "type": "integer"
+            },
+            "unverified": {
+              "title": "Unverified",
+              "type": "integer"
+            },
+            "extraction_failed": {
+              "title": "Extraction Failed",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "discrepancy",
+            "consistent",
+            "unverified",
+            "extraction_failed"
+          ],
+          "title": "StatusCounts",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "generated_at": {
+          "title": "Generated At",
+          "type": "string"
+        },
+        "documents_scanned": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Documents Scanned",
+          "type": "array"
+        },
+        "counts": {
+          "$ref": "#/$defs/StatusCounts"
+        },
+        "counts_by_topic": {
+          "additionalProperties": {
+            "$ref": "#/$defs/StatusCounts"
+          },
+          "title": "Counts By Topic",
+          "type": "object"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/Fact"
+          },
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "generated_at",
+        "documents_scanned",
+        "counts",
+        "counts_by_topic",
+        "facts"
+      ],
+      "title": "ReconciliationReport",
+      "type": "object"
+    }
+  }
+}

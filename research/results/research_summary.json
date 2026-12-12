@@ -1,0 +1,17 @@
+{
+  "sample_size": 200,
+  "control_mean_pnl": 0.0,
+  "control_std_pnl": 0.0,
+  "rule_based_mean_pnl": -56.392224999940375,
+  "rule_based_std_pnl": 221.90598465607113,
+  "ppo_mean_pnl": 11.86017500009446,
+  "ppo_std_pnl": 64.80826224218457,
+  "ppo_median_pnl": 33.67000000027474,
+  "welch_t_statistic": 4.164871272806133,
+  "welch_p_value": 4.39108584364386e-05,
+  "paired_t_statistic": 4.73890222883055,
+  "paired_p_value": 4.0839077552406576e-06,
+  "ks_statistic": 0.17,
+  "ks_p_value": 0.006094418258803505,
+  "cohens_d": 0.3359318722390089
+}

@@ -1,0 +1,5 @@
+population_size,num_ticks,sim_runtime_sec,total_orders_matched,orders_per_second,agent_decisions_per_second,memory_mb,cpu_utilization_pct
+1000,15,0.1462,11772,80493.6,102565.7,221.92,32.1
+10000,15,1.2706,111427,87695.0,118052.7,360.95,35.7
+50000,15,4.4962,328361,73030.9,166807.9,692.56,20.9
+100000,15,6.8177,504414,73986.5,220017.1,1003.63,14.0

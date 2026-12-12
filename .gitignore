@@ -1,7 +1,27 @@
-data/runs/
-data/tb_logs/
-data/models/*.zip
+# Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary and local test binaries
+*.obj
+*.o
+*.exe
+*.dll
+*.a
+*.d
+build/CMakeFiles/
+
+# OS generated files
+
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+# Local virtual environments, caches, and build outputs
 .venv/
-*.pt
-*.db
+.pytest_cache/
+build/
+frontend/test-results/

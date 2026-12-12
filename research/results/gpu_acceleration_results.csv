@@ -1,0 +1,4 @@
+num_agents,num_iterations,total_decisions_evaluated,cpu_total_runtime_seconds,cpu_per_iteration_latency_ms,cpu_decisions_per_sec,gpu_total_runtime_seconds,gpu_per_iteration_latency_ms,gpu_decisions_per_sec,speedup,gpu_execution_mode,gpu_memory_mb
+1000,10,10000,0.00069,0.069,14480161.8,0.00125,0.125,7980846.0,0.551,cpu_tensor_emulated,0.0058
+10000,10,100000,0.00304,0.304,32870948.7,0.00801,0.801,12480655.0,0.38,cpu_tensor_emulated,0.0573
+100000,10,1000000,0.04171,4.171,23972709.4,0.03492,3.492,28635736.2,1.195,cpu_tensor_emulated,0.5722
