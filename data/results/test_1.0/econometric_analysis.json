@@ -1,0 +1,132 @@
+{
+  "BASELINE": {
+    "tail_risk": {
+      "var_95": 0.000800680621267702,
+      "cvar_95": 0.000880539978431294,
+      "var_99": 0.0009507368926513493,
+      "cvar_99": 0.0009507368926513493,
+      "max_loss": 0.0009507368926513493,
+      "downside_deviation": 0.0005051970610688789
+    },
+    "vpin": {
+      "mean_vpin": 0.9332338772338773,
+      "max_vpin": 1.0,
+      "toxicity_alert": true
+    },
+    "critical_slowing_down": {
+      "max_ar1": 0.7514445750909788,
+      "final_ar1": 0.09660680532002919,
+      "bifurcation_risk": true
+    },
+    "price_impact_surface": {
+      "lambda_coeff": 0.07529999999999906,
+      "alpha_power": 0.5000000000000028,
+      "beta_power": 0.20000000000000237,
+      "r_squared": 1.0
+    }
+  },
+  "LIQUIDITY_FREEZE": {
+    "tail_risk": {
+      "var_95": 0.0026304267687731198,
+      "cvar_95": 0.01785195218726745,
+      "var_99": 0.04488817779046794,
+      "cvar_99": 0.04488817779046794,
+      "max_loss": 0.04488817779046794,
+      "downside_deviation": 0.007143740508925295
+    },
+    "vpin": {
+      "mean_vpin": 0.9724890604890605,
+      "max_vpin": 1.0,
+      "toxicity_alert": true
+    },
+    "critical_slowing_down": {
+      "max_ar1": 0.7255460856675442,
+      "final_ar1": 0.07758415947808943,
+      "bifurcation_risk": true
+    },
+    "price_impact_surface": {
+      "lambda_coeff": 0.09719999999999893,
+      "alpha_power": 0.5000000000000027,
+      "beta_power": 0.20000000000000226,
+      "r_squared": 1.0
+    }
+  },
+  "MARKET_PANIC": {
+    "tail_risk": {
+      "var_95": 0.0022737301273858535,
+      "cvar_95": 0.004037032362454873,
+      "var_99": 0.007567528395859391,
+      "cvar_99": 0.007567528395859391,
+      "max_loss": 0.007567528395859391,
+      "downside_deviation": 0.00167367650264815
+    },
+    "vpin": {
+      "mean_vpin": 0.9646024691358023,
+      "max_vpin": 1.0,
+      "toxicity_alert": true
+    },
+    "critical_slowing_down": {
+      "max_ar1": 0.7665329064833744,
+      "final_ar1": 0.4230723925005064,
+      "bifurcation_risk": true
+    },
+    "price_impact_surface": {
+      "lambda_coeff": 0.0888999999999989,
+      "alpha_power": 0.5000000000000028,
+      "beta_power": 0.20000000000000231,
+      "r_squared": 1.0
+    }
+  },
+  "SELL_SHOCK": {
+    "tail_risk": {
+      "var_95": 0.0008041817884132385,
+      "cvar_95": 0.0009929638645356676,
+      "var_99": 0.001305745464749819,
+      "cvar_99": 0.001305745464749819,
+      "max_loss": 0.001305745464749819,
+      "downside_deviation": 0.0004834013863519828
+    },
+    "vpin": {
+      "mean_vpin": 0.9592605042016806,
+      "max_vpin": 1.0,
+      "toxicity_alert": true
+    },
+    "critical_slowing_down": {
+      "max_ar1": 0.7344174401738169,
+      "final_ar1": -0.30992489879465124,
+      "bifurcation_risk": true
+    },
+    "price_impact_surface": {
+      "lambda_coeff": 0.06499999999999939,
+      "alpha_power": 0.5000000000000019,
+      "beta_power": 0.20000000000000165,
+      "r_squared": 1.0
+    }
+  },
+  "VOLATILITY_SPIKE": {
+    "tail_risk": {
+      "var_95": 0.0006996152401699263,
+      "cvar_95": 0.0007601167539748488,
+      "var_99": 0.0008005604350316275,
+      "cvar_99": 0.0008005604350316275,
+      "max_loss": 0.0008005604350316275,
+      "downside_deviation": 0.0003604950984489802
+    },
+    "vpin": {
+      "mean_vpin": 0.9566048109965635,
+      "max_vpin": 1.0,
+      "toxicity_alert": true
+    },
+    "critical_slowing_down": {
+      "max_ar1": 0.694850390567778,
+      "final_ar1": -0.28952271583420014,
+      "bifurcation_risk": false
+    },
+    "price_impact_surface": {
+      "lambda_coeff": 0.08129999999999903,
+      "alpha_power": 0.5000000000000024,
+      "beta_power": 0.200000000000002,
+      "r_squared": 1.0
+    }
+  }
+}

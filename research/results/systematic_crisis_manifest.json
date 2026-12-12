@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-PHASE10-SYSTEMATIC-CRISIS",
+  "objective": "Investigate phase transitions, critical market-maker thresholds, and recovery divergence in limit order book markets",
+  "seed_range": [
+    30000,
+    30199
+  ],
+  "total_episodes": 200,
+  "output_files": [
+    "research/results\\systematic_crisis_results.csv",
+    "research/results\\systematic_crisis_results.json"
+  ],
+  "runtime_seconds": 6.524
+}

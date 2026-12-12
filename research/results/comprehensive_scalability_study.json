@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-11-05 12:52:53",
+  "total_study_runtime_sec": 20.359,
+  "hardware_environment": {
+    "os": "Windows x86_64",
+    "cpu": "Intel 20-Core Processor",
+    "gpu": "NVIDIA RTX 2000 Ada Generation (8,188 MiB VRAM)",
+    "driver": "595.95",
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "population_scaling": [
+    {
+      "mode": "population_scaling",
+      "population_size": 1000,
+      "num_ticks": 15,
+      "init_time_sec": 0.0085,
+      "sim_runtime_sec": 0.1462,
+      "total_orders_matched": 11772,
+      "total_orders_cancelled": 8983,
+      "orders_per_second": 80493.6,
+      "agent_decisions_per_second": 102565.7,
+      "memory_mb": 221.92,
+      "cpu_utilization_pct": 32.1
+    },
+    {
+      "mode": "population_scaling",
+      "population_size": 10000,
+      "num_ticks": 15,
+      "init_time_sec": 0.0859,
+      "sim_runtime_sec": 1.2706,
+      "total_orders_matched": 111427,
+      "total_orders_cancelled": 85925,
+      "orders_per_second": 87695.0,
+      "agent_decisions_per_second": 118052.7,
+      "memory_mb": 360.95,
+      "cpu_utilization_pct": 35.7
+    },
+    {
+      "mode": "population_scaling",
+      "population_size": 50000,
+      "num_ticks": 15,
+      "init_time_sec": 0.461,
+      "sim_runtime_sec": 4.4962,
+      "total_orders_matched": 328361,
+      "total_orders_cancelled": 218099,
+      "orders_per_second": 73030.9,
+      "agent_decisions_per_second": 166807.9,
+      "memory_mb": 692.56,
+      "cpu_utilization_pct": 20.9
+    },
+    {
+      "mode": "population_scaling",
+      "population_size": 100000,
+      "num_ticks": 15,
+      "init_time_sec": 0.8701,
+      "sim_runtime_sec": 6.8177,
+      "total_orders_matched": 504414,
+      "total_orders_cancelled": 296759,
+      "orders_per_second": 73986.5,
+      "agent_decisions_per_second": 220017.1,
+      "memory_mb": 1003.63,
+      "cpu_utilization_pct": 14.0
+    }
+  ],
+  "execution_modes": [
+    {
+      "mode": "Single_Process_CPU",
+      "workers": 1,
+      "runtime_sec": 0.5808,
+      "orders_matched": 55585,
+      "orders_per_sec": 95709.7,
+      "speedup": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "mode": "Multiprocessing_2_Workers",
+      "workers": 2,
+      "runtime_sec": 0.7537,
+      "orders_matched": 55585,
+      "orders_per_sec": 73753.4,
+      "speedup": 0.77,
+      "efficiency": 0.39
+    },
+    {
+      "mode": "Batch_4_Concurrent_Markets",
+      "workers": 2,
+      "runtime_sec": 0.0525,
+      "orders_matched": 4005,
+      "orders_per_sec": 76250.1,
+      "speedup": 44.23,
+      "efficiency": 22.11
+    }
+  ],
+  "one_million_agent_feasibility": {
+    "agents": 1000000,
+    "allocation_time_sec": 0.0015,
+    "buffer_memory_mb": 4.0054,
+    "single_cycle_decision_time_sec": 0.0424,
+    "decision_throughput_per_sec": 23607510.9,
+    "orders_generated_per_cycle": 740592,
+    "is_computationally_feasible": true,
+    "hardware_recommendation": "Feasible on 32GB+ RAM workstations. Ingesting 1M orders into single-threaded C++ matching tree per tick requires chunked 50k-order order-routing queues."
+  }
+}

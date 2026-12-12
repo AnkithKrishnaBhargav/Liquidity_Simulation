@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "aggregate_risk_score": 75.62,
+    "mean_spread": 0.1180,
+    "max_drawdown_percent": 0.35,
+    "min_liquidity_index": 0.220,
+    "total_trades": 8213,
+    "total_crash_alerts": 2,
+    "amihud_illiquidity": 3.158145e-09,
+    "kyle_lambda": 0.000000e+00
+  },
+  "insights": [
+    {
+      "title": "Flash Crash Alert",
+      "description": "Systemic cascade detected: order book depth evaporated under stress leading to rapid price collapse.",
+      "severity": "CRITICAL"
+    },
+    {
+      "title": "Liquidity Cliff Warning",
+      "description": "Composite liquidity index dropped below critical threshold (0.30), exposing market to high slippage.",
+      "severity": "WARNING"
+    },
+    {
+      "title": "Peak Vulnerability Regime",
+      "description": "Highest systemic fragility observed under scenario: Systemic Market Panic (Risk Index: 89/100).",
+      "severity": "CRITICAL"
+    }
+  ],
+  "scenario_rankings": {
+    "Baseline Normal Market": 12.41,
+    "Systemic Market Panic": 89.70
+  }
+}
